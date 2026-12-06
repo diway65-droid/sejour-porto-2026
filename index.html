@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#044E26">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Porto 2026 • Album Augmenté</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --pt-green-deep: #044E26;
+      --pt-green: #0B6E38;
+      --pt-red-deep: #9E1B16;
+      --pt-red: #C8231D;
+      --pt-gold: #F2B705;
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --text-main: #1E293B;
+      --text-muted: #52606D;
+      --border-light: rgba(255, 255, 255, 0.45);
+      --radius: 20px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background:
+        radial-gradient(circle at 38% 18%, rgba(242, 183, 5, 0.34) 0%, transparent 45%),
+        linear-gradient(115deg, var(--pt-green-deep) 0%, var(--pt-green) 34%, #B57F12 39%, var(--pt-red) 45%, var(--pt-red-deep) 100%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 48px;
+      min-height: 100vh;
+    }
+
+    .container { max-width: 580px; margin: 0 auto; padding: 0 16px; }
+
+    /* --- EN-TÊTE PORTO --- */
+    header {
+      position: relative;
+      height: 290px;
+      background: linear-gradient(to bottom, rgba(4, 78, 38, 0.35), rgba(158, 27, 22, 0.88)),
+                  url('https://res.cloudinary.com/dk5zffouj/image/upload/q_auto,w_1000/PXL_20261026_114413376_2.jpg') center/cover no-repeat;
+      background-color: var(--pt-green-deep);
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px 22px;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      border-bottom: 5px solid var(--pt-gold);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      margin-bottom: 22px;
+    }
+
+    .badge-porto {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(8px);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      border: 1px solid var(--pt-gold);
+      color: #FFF;
+    }
+
+    header h1 {
+      font-family: 'Lora', serif;
+      font-size: 2.15rem;
+      line-height: 1.15;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.35);
+    }
+
+    header p { font-size: 0.94rem; opacity: 0.95; }
+
+    /* --- CARTES --- */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-light);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 5px;
+      background: linear-gradient(90deg, var(--pt-green) 0%, var(--pt-green) 36%, var(--pt-gold) 38%, var(--pt-gold) 42%, var(--pt-red) 44%, var(--pt-red) 100%);
+    }
+
+    .section-title {
+      font-family: 'Lora', serif;
+      font-size: 1.36rem;
+      color: var(--pt-green-deep);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .intro-text { font-size: 0.95rem; color: var(--text-muted); }
+
+    .signature {
+      margin-top: 12px;
+      font-family: 'Lora', serif;
+      font-style: italic;
+      color: var(--pt-red);
+      font-weight: 700;
+      font-size: 1.04rem;
+    }
+
+    /* --- ALERTE NAVIGATEUR SI BLOQUÉ --- */
+    .browser-notice {
+      display: none;
+      background: #FFF8E1;
+      border: 1px solid #F2B705;
+      color: #6B4F00;
+      font-size: 0.82rem;
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    /* --- ONGLETS DE FILTRE --- */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+
+    .filter-btn {
+      flex: 0 0 auto;
+      background: #F1F5F9;
+      color: var(--text-main);
+      border: 1px solid #CBD5E1;
+      padding: 9px 15px;
+      border-radius: 22px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--pt-green);
+      color: #FFFFFF;
+      border-color: var(--pt-green-deep);
+      box-shadow: 0 4px 12px rgba(11, 110, 56, 0.3);
+    }
+
+    .photo-counter {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    /* --- GALERIE PHOTO --- */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      cursor: pointer;
+      background: linear-gradient(135deg, #E8F3EC, #FCECEB);
+      border: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-item.wide {
+      grid-column: span 2;
+      aspect-ratio: 16 / 10;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:active img { transform: scale(0.97); }
+
+    .photo-location-badge {
+      position: absolute;
+      bottom: 7px;
+      left: 7px;
+      right: 7px;
+      background: rgba(4, 78, 38, 0.85);
+      backdrop-filter: blur(4px);
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+    }
+
+    /* --- FRISE GPS 7 ÉTAPES --- */
+    .timeline { position: relative; padding-left: 26px; margin-top: 12px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 7px; top: 6px; bottom: 6px;
+      width: 2px; background: linear-gradient(180deg, var(--pt-green), var(--pt-gold), var(--pt-red));
+    }
+
+    .step { position: relative; margin-bottom: 22px; }
+    .step:last-child { margin-bottom: 0; }
+
+    .step-dot {
+      position: absolute; left: -26px; top: 5px; width: 15px; height: 15px;
+      border-radius: 50%;
+      background: var(--pt-red); border: 2px solid #FFF;
+      box-shadow: 0 0 0 2px var(--pt-gold);
+    }
+
+    .step-date { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--pt-red); letter-spacing: 0.4px; }
+    .step-title { font-weight: 700; font-size: 1.04rem; color: var(--pt-green-deep); margin: 2px 0 4px; }
+    .step-desc { font-size: 0.89rem; color: var(--text-muted); }
+
+    .map-link {
+      display: inline-flex; align-items: center; gap: 4px; margin-top: 6px;
+      font-size: 0.81rem; font-weight: 700; color: var(--pt-green-deep); text-decoration: none;
+      background: #E8F5EE; padding: 4px 10px; border-radius: 10px;
+    }
+
+    /* --- BOUTON DRIVE --- */
+    .btn-download {
+      display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
+      background: var(--card-bg);
+      color: var(--pt-green-deep); text-decoration: none;
+      font-weight: 700; font-size: 0.98rem; padding: 16px 20px; border-radius: 16px;
+      border-bottom: 5px solid var(--pt-gold);
+      box-shadow: var(--shadow);
+    }
+    .btn-download:active { transform: scale(0.98); }
+
+    footer { text-align: center; font-size: 0.82rem; color: rgba(255,255,255,0.88); margin-top: 28px; font-weight: 500; }
+
+    /* --- LIGHTBOX --- */
+    .lightbox {
+      display: none; position: fixed; inset: 0; background: rgba(10, 18, 14, 0.96);
+      z-index: 1000; flex-direction: column; justify-content: center; align-items: center; padding: 20px;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 74vh; border-radius: 14px; border: 2px solid var(--pt-gold); }
+    .lightbox-meta { margin-top: 14px; text-align: center; max-width: 92%; }
+    .lightbox-place {
+      display: inline-block; background: var(--pt-gold); color: #1A1A1A;
+      font-size: 0.76rem; font-weight: 700; padding: 4px 12px; border-radius: 12px; margin-bottom: 6px;
+    }
+    .lightbox-caption { color: #FFF; font-size: 0.95rem; }
+    .lightbox-close {
+      position: absolute; top: 18px; right: 18px; background: rgba(255, 255, 255, 0.18);
+      color: #FFF; border: none; width: 42px; height: 42px; border-radius: 50%; font-size: 1.5rem; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container" style="padding:0; width:100%;">
+      <span class="badge-porto">🇵🇹 Porto • 25 au 28 Octobre 2026</span>
+      <h1>Escapade à Porto</h1>
+      <p>De Bonfim à Foz do Douro, entre azulejos, tramways et fous rires</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. MOT D'ACCUEIL -->
+    <section class="card">
+      <h2 class="section-title">👋 Bem-vindos dans les coulisses !</h2>
+      <p class="intro-text">
+        Ce livre photo garde nos plus beaux clichés sur papier, mais il manquait les photos inédites, les coulisses de nos poses improbables et les petits détails de nos balades. Naviguez entre les catégories et replongez dans ces 4 jours à Porto !
+      </p>
+      <p class="signature">À notre prochaine aventure ensemble ❤️</p>
+    </section>
+
+    <!-- 2. LA GALERIE SOUVENIR (MAKING-OF PAR DÉFAUT) -->
+    <section class="card">
+      <h2 class="section-title">📸 La galerie souvenir</h2>
+      
+      <div class="browser-notice" id="browser-notice">
+        ⚠️ <strong>Note :</strong> Certains fichiers ne sont pas encore accessibles sur Cloudinary ou sont bloqués par le navigateur.
+      </div>
+
+      <div class="filter-bar" id="filter-bar">
+        <button class="filter-btn active" id="btn-making-of" onclick="filtrerGalerie('making-of', this)">🤪 Making-of</button>
+        <button class="filter-btn" id="btn-famille" onclick="filtrerGalerie('famille', this)">👨‍👩‍👧‍👦 Famille</button>
+        <button class="filter-btn" id="btn-visite" onclick="filtrerGalerie('visite', this)">🏛️ Visite</button>
+        <button class="filter-btn" id="btn-tout" onclick="filtrerGalerie('tout', this)">✨ Tout</button>
+      </div>
+      <div class="photo-counter" id="photo-counter"></div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+
+    <!-- 3. LE PARCOURS À PORTO (APRÈS LES PHOTOS) -->
+    <section class="card">
+      <h2 class="section-title">📍 Notre parcours à Porto</h2>
+      <div class="timeline">
+        <div class="step">
+          <div class="step-dot"></div>
+          <div class="step-date">Dimanche 25 Oct • Soir</div>
+          <div class="step-title">1. Arrivée à Bonfim</div>
+          <p class="step-desc">Installation près de la Rua do Barão de Nova Sintra et première soirée portugaise.</p>
+          <a href="https://maps.google.com/?q=41.146483,-8.592567" target="_blank" class="map-link">📍 Voir sur Google Maps</a>
+        </div>
+        <div class="step">
+          <div class="step-dot"></div>
+          <div class="step-date">Lundi 26 Oct • Matin</div>
+          <div class="step-title">2. Sé do Porto & Gare de São Bento</div>
+          <p class="step-desc">Découverte de la cathédrale, des fresques d'azulejos de São Bento et de l'Avenida dos Aliados.</p>
+          <a href="https://maps.google.com/?q=41.142836,-8.611236" target="_blank" class="map-link">📍 Voir sur Google Maps</a>
+        </div>
+        <div class="step">
+          <div class="step-dot"></div>
+          <div class="step-date">Lundi 26 Oct • Après-midi</div>
+          <div class="step-title">3. Ribeira, Pont Dom-Luís I & Gaia</div>
+          <p class="step-desc">Traversée du pont emblématique, quais de Vila Nova de Gaia et panorama depuis Serra do Pilar.</p>
+          <a href="https://maps.google.com/?q=41.140744,-8.610519" target="_blank" class="map-link">📍 Voir sur Google Maps</a>
+        </div>
+        <div class="step">
+          <div class="step-dot"></div>
+          <div class="step-date">Mardi 27 Oct • Matin</div>
+          <div class="step-title">4. Marché do Bolhão & Santa Catarina</div>
+          <p class="step-desc">Ambiance gourmande au Mercado do Bolhão, façade bleue de la Capela das Almas et rue commerçante.</p>
+          <a href="https://maps.google.com/?q=41.149869,-8.605733" target="_blank" class="map-link">📍 Voir sur Google Maps</a>
+        </div>
+        <div class="step">
+          <div class="step-dot"></div>
+          <div class="step-date">Mardi 27 Oct • Après-midi</div>
+          <div class="step-title">5. Clérigos & Jardins du Palais de Cristal</div>
+          <p class="step-desc">Passage autour de la Torre dos Clérigos puis coucher de soleil dans les jardins surplombant le Douro.</p>
+          <a href="https://maps.google.com/?q=41.144208,-8.621342" target="_blank" class="map-link">📍 Voir sur Google Maps</a>
+        </div>
+        <div class="step">
+          <div class="step-dot"></div>
+          <div class="step-date">Mercredi 28 Oct • Matin</div>
+          <div class="step-title">6. Miragaia & Océan à Foz do Douro</div>
+          <p class="step-desc">Balade le long du fleuve jusqu'à l'embouchure de l'Atlantique face aux vagues de Foz do Douro.</p>
+          <a href="https://maps.google.com/?q=41.147731,-8.667700" target="_blank" class="map-link">📍 Voir sur Google Maps</a>
+        </div>
+        <div class="step">
+          <div class="step-dot"></div>
+          <div class="step-date">Mercredi 28 Oct • Départ</div>
+          <div class="step-title">7. Cap vers Matosinhos & retour</div>
+          <p class="step-desc">Derniers instants au nord de Porto avant de reprendre l'avion, la tête remplie de souvenirs.</p>
+          <a href="https://maps.google.com/?q=41.201664,-8.651342" target="_blank" class="map-link">📍 Voir sur Google Maps</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TÉLÉCHARGEMENT COMPLET -->
+    <a id="drive-btn" href="https://drive.google.com" target="_blank" class="btn-download">
+      <span>📥 Accéder aux 500 photos HD (Drive)</span>
+    </a>
+
+    <footer>Porto 2026 • Album augmenté NFC</footer>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" aria-label="Fermer">&times;</button>
+    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-meta">
+      <div class="lightbox-place" id="lightbox-place" style="display:none;"></div>
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      cloudName: "dk5zffouj",
+      lienDriveHD: "https://drive.google.com"
+    };
+
+    const PHOTOS = [
+      { cat: "famille", fichier: "IMG_2450.HEIC", lieu: "Porto", date: "Dimanche 25 oct. • 15h05" },
+      { cat: "famille", fichier: "IMG_2454.HEIC", lieu: "Porto", date: "Dimanche 25 oct. • 17h24" },
+      { cat: "famille", fichier: "PXL_20261025_210348788.jpg", lieu: "Bonfim", date: "Dimanche 25 oct. • 21h03", wide: true },
+      { cat: "famille", fichier: "PXL_20261026_091608344.jpg", lieu: "Porto", date: "Lundi 26 oct. • 09h16" },
+      { cat: "famille", fichier: "PXL_20261026_092831125.jpg", lieu: "Porto", date: "Lundi 26 oct. • 09h28" },
+      { cat: "visite", fichier: "PXL_20261026_094612872.jpg", lieu: "Centre historique", date: "Lundi 26 oct. • 09h46" },
+      { cat: "famille", fichier: "PXL_20261026_100002565.jpg", lieu: "Sé do Porto", date: "Lundi 26 oct. • 10h00" },
+      { cat: "visite", fichier: "PXL_20261026_100011019.jpg", lieu: "Sé do Porto", date: "Lundi 26 oct. • 10h00" },
+      { cat: "visite", fichier: "PXL_20261026_100112681.jpg", lieu: "Sé do Porto", date: "Lundi 26 oct. • 10h01" },
+      { cat: "visite", fichier: "PXL_20261026_100717453.jpg", lieu: "Sé do Porto", date: "Lundi 26 oct. • 10h07", wide: true },
+      { cat: "visite", fichier: "PXL_20261026_100817159.jpg", lieu: "Sé do Porto", date: "Lundi 26 oct. • 10h08" },
+      { cat: "visite", fichier: "PXL_20261026_101538949.jpg", lieu: "Sé do Porto", date: "Lundi 26 oct. • 10h15" },
+      { cat: "famille", fichier: "IMG_2474.HEIC", lieu: "Sé do Porto", date: "Lundi 26 oct. • 10h16" },
+      { cat: "visite", fichier: "PXL_20261026_101948526.jpg", lieu: "Sé do Porto", date: "Lundi 26 oct. • 10h19" },
+      { cat: "visite", fichier: "PXL_20261026_102316974.jpg", lieu: "Sé do Porto • Cloître", date: "Lundi 26 oct. • 10h23" },
+      { cat: "famille", fichier: "PXL_20261026_102447243.MP.jpg", lieu: "Sé do Porto", date: "Lundi 26 oct. • 10h24" },
+      { cat: "visite", fichier: "PXL_20261026_102919347.jpg", lieu: "Terreiro da Sé", date: "Lundi 26 oct. • 10h29" },
+      { cat: "visite", fichier: "PXL_20261026_103250223.jpg", lieu: "Terreiro da Sé", date: "Lundi 26 oct. • 10h32" },
+      { cat: "famille", fichier: "IMG_2478.HEIC", lieu: "Quartier de la Sé", date: "Lundi 26 oct. • 10h50" },
+      { cat: "famille", fichier: "IMG_2479.HEIC", lieu: "Quartier de la Sé", date: "Lundi 26 oct. • 10h52" },
+      { cat: "visite", fichier: "PXL_20261026_105932527.MP~2.jpg", lieu: "Gare de São Bento", date: "Lundi 26 oct. • 10h59" },
+      { cat: "visite", fichier: "PXL_20261026_110203300.MP.jpg", lieu: "Gare de São Bento", date: "Lundi 26 oct. • 11h02" },
+      { cat: "visite", fichier: "PXL_20261026_110330150.jpg", lieu: "Gare de São Bento", date: "Lundi 26 oct. • 11h03" },
+      { cat: "visite", fichier: "PXL_20261026_111254615.MP.jpg", lieu: "Rue das Flores", date: "Lundi 26 oct. • 11h12" },
+      { cat: "visite", fichier: "PXL_20261026_112736672.jpg", lieu: "Cais da Ribeira", date: "Lundi 26 oct. • 11h27" },
+      { cat: "famille", fichier: "PXL_20261026_113546488.TS-001.jpg", lieu: "Cais da Ribeira", date: "Lundi 26 oct. • 11h35" },
+      { cat: "famille", fichier: "PXL_20261026_113613846.TS-000.MP~2.jpg", lieu: "Cais da Ribeira", date: "Lundi 26 oct. • 11h36" },
+      { cat: "visite", fichier: "PXL_20261026_114234935.jpg", lieu: "Pont Dom-Luís I", date: "Lundi 26 oct. • 11h42" },
+      { cat: "famille", fichier: "PXL_20261026_114339511.jpg", lieu: "Pont Dom-Luís I", date: "Lundi 26 oct. • 11h43" },
+      { cat: "visite", fichier: "PXL_20261026_114413376~2.jpg", lieu: "Pont Dom-Luís I", date: "Lundi 26 oct. • 11h44" },
+      { cat: "visite", fichier: "PXL_20261026_114657199.jpg", lieu: "Pont Dom-Luís I", date: "Lundi 26 oct. • 11h46" },
+      { cat: "famille", fichier: "PXL_20261026_115100993.jpg", lieu: "Vila Nova de Gaia", date: "Lundi 26 oct. • 11h51" },
+      { cat: "visite", fichier: "PXL_20261026_115402425.MP.jpg", lieu: "Vila Nova de Gaia", date: "Lundi 26 oct. • 11h54" },
+      { cat: "visite", fichier: "PXL_20261026_120008454.MP.jpg", lieu: "Quais de Gaia", date: "Lundi 26 oct. • 12h00" },
+      { cat: "visite", fichier: "PXL_20261026_120520157.MP~2.jpg", lieu: "Caves de Gaia", date: "Lundi 26 oct. • 12h05" },
+      { cat: "famille", fichier: "IMG_2497.HEIC", lieu: "Vila Nova de Gaia", date: "Lundi 26 oct. • 12h44" },
+      { cat: "visite", fichier: "PXL_20261026_130947904~2.jpg", lieu: "Vila Nova de Gaia", date: "Lundi 26 oct. • 13h09" },
+      { cat: "visite", fichier: "PXL_20261026_133126741.jpg", lieu: "Vila Nova de Gaia", date: "Lundi 26 oct. • 13h31" },
+      { cat: "famille", fichier: "PXL_20261026_133243670.MP~2.jpg", lieu: "Cais de Gaia", date: "Lundi 26 oct. • 13h32" },
+      { cat: "famille", fichier: "PXL_20261026_134442038.MP~2.jpg", lieu: "Bord du Douro • Gaia", date: "Lundi 26 oct. • 13h44" },
+      { cat: "famille", fichier: "IMG_2498.HEIC", lieu: "Vila Nova de Gaia", date: "Lundi 26 oct. • 14h21" },
+      { cat: "famille", fichier: "PXL_20261026_142211300.PORTRAIT~2.jpg", lieu: "Vila Nova de Gaia", date: "Lundi 26 oct. • 14h22" },
+      { cat: "visite", fichier: "PXL_20261026_143548518.MP~3.jpg", lieu: "Vila Nova de Gaia", date: "Lundi 26 oct. • 14h35" },
+      { cat: "visite", fichier: "PXL_20261026_144626265.MP.jpg", lieu: "Vila Nova de Gaia", date: "Lundi 26 oct. • 14h46" },
+      { cat: "famille", fichier: "PXL_20261026_153712060.MP.jpg", lieu: "Vila Nova de Gaia", date: "Lundi 26 oct. • 15h37" },
+      { cat: "famille", fichier: "PXL_20261026_153846615.jpg", lieu: "Téléphérique de Gaia", date: "Lundi 26 oct. • 15h38" },
+      { cat: "visite", fichier: "PXL_20261026_154603868.jpg", lieu: "Jardim do Morro", date: "Lundi 26 oct. • 15h46" },
+      { cat: "visite", fichier: "PXL_20261026_155126925.jpg", lieu: "Serra do Pilar", date: "Lundi 26 oct. • 15h51" },
+      { cat: "famille", fichier: "IMG_2503.HEIC", lieu: "Serra do Pilar", date: "Lundi 26 oct. • 15h59" },
+      { cat: "visite", fichier: "PXL_20261026_160431378.jpg", lieu: "Serra do Pilar", date: "Lundi 26 oct. • 16h04" },
+      { cat: "famille", fichier: "PXL_20261026_161131451.MP.jpg", lieu: "Belvédère Serra do Pilar", date: "Lundi 26 oct. • 16h11" },
+      { cat: "visite", fichier: "PXL_20261026_162522997.jpg", lieu: "Pont Dom-Luís I (Haut)", date: "Lundi 26 oct. • 16h25" },
+      { cat: "famille", fichier: "PXL_20261026_163312432.jpg", lieu: "Pont Dom-Luís I (Haut)", date: "Lundi 26 oct. • 16h33" },
+      { cat: "visite", fichier: "PXL_20261026_163532095.jpg", lieu: "Pont Dom-Luís I (Haut)", date: "Lundi 26 oct. • 16h35" },
+      { cat: "making-of", fichier: "IMG_2530.HEIC", lieu: "Pont Dom-Luís I", date: "Lundi 26 oct. • 16h36", wide: true },
+      { cat: "visite", fichier: "PXL_20261026_163802640~2.jpg", lieu: "Batalha • Porto", date: "Lundi 26 oct. • 16h38" },
+      { cat: "famille", fichier: "PXL_20261026_164126125.jpg", lieu: "Batalha • Porto", date: "Lundi 26 oct. • 16h41" },
+      { cat: "making-of", fichier: "PXL_20261026_164415328.jpg", lieu: "Batalha • Porto", date: "Lundi 26 oct. • 16h44" },
+      { cat: "visite", fichier: "PXL_20261026_170029677~3.jpg", lieu: "Centre de Porto", date: "Lundi 26 oct. • 17h00" },
+      { cat: "visite", fichier: "PXL_20261026_171850901.jpg", lieu: "Centre de Porto", date: "Lundi 26 oct. • 17h18" },
+      { cat: "visite", fichier: "PXL_20261027_095148833.MP.jpg", lieu: "Mercado do Bolhão", date: "Mardi 27 oct. • 09h51" },
+      { cat: "visite", fichier: "PXL_20261027_100144349.MP.jpg", lieu: "Capela das Almas", date: "Mardi 27 oct. • 10h01" },
+      { cat: "visite", fichier: "PXL_20261027_100203022.PANO~2.jpg", lieu: "Capela das Almas", date: "Mardi 27 oct. • 10h02" },
+      { cat: "visite", fichier: "PXL_20261027_100320665~2.jpg", lieu: "Capela das Almas", date: "Mardi 27 oct. • 10h03" },
+      { cat: "visite", fichier: "PXL_20261027_100405440.jpg", lieu: "Rua de Santa Catarina", date: "Mardi 27 oct. • 10h04" },
+      { cat: "visite", fichier: "PXL_20261027_102143567~2.jpg", lieu: "Mercado do Bolhão", date: "Mardi 27 oct. • 10h21" },
+      { cat: "visite", fichier: "PXL_20261027_102426994.jpg", lieu: "Mercado do Bolhão", date: "Mardi 27 oct. • 10h24" },
+      { cat: "visite", fichier: "PXL_20261027_102656627.MP.jpg", lieu: "Mercado do Bolhão", date: "Mardi 27 oct. • 10h26" },
+      { cat: "visite", fichier: "PXL_20261027_102903969.MP.jpg", lieu: "Mercado do Bolhão", date: "Mardi 27 oct. • 10h29" },
+      { cat: "visite", fichier: "PXL_20261027_103226170~2.jpg", lieu: "Mercado do Bolhão", date: "Mardi 27 oct. • 10h32" },
+      { cat: "visite", fichier: "PXL_20261027_103407119~2.jpg", lieu: "Mercado do Bolhão", date: "Mardi 27 oct. • 10h34" },
+      { cat: "visite", fichier: "PXL_20261027_104808911.MP~2.jpg", lieu: "Rua de Santa Catarina", date: "Mardi 27 oct. • 10h48" },
+      { cat: "visite", fichier: "PXL_20261027_110805509.MP~2.jpg", lieu: "Avenida dos Aliados", date: "Mardi 27 oct. • 11h08" },
+      { cat: "visite", fichier: "PXL_20261027_111647735.TS-000.MP.jpg", lieu: "Praça da Liberdade", date: "Mardi 27 oct. • 11h16" },
+      { cat: "visite", fichier: "PXL_20261027_112125192.jpg", lieu: "Gare de São Bento", date: "Mardi 27 oct. • 11h21" },
+      { cat: "visite", fichier: "PXL_20261027_113337744~2.jpg", lieu: "Igreja de Santo Ildefonso", date: "Mardi 27 oct. • 11h33" },
+      { cat: "visite", fichier: "PXL_20261027_113930278~2.jpg", lieu: "Igreja de Santo Ildefonso", date: "Mardi 27 oct. • 11h39" },
+      { cat: "visite", fichier: "PXL_20261027_135722465~2.jpg", lieu: "Avenida Vimara Peres", date: "Mardi 27 oct. • 13h57" },
+      { cat: "visite", fichier: "PXL_20261027_141113281~2.jpg", lieu: "Escadas do Barredo", date: "Mardi 27 oct. • 14h11" },
+      { cat: "visite", fichier: "PXL_20261027_142818158~2.jpg", lieu: "Ribeira", date: "Mardi 27 oct. • 14h28" },
+      { cat: "visite", fichier: "PXL_20261027_152706842.jpg", lieu: "Quais de Gaia", date: "Mardi 27 oct. • 15h27" },
+      { cat: "visite", fichier: "PXL_20261027_155003822~3.jpg", lieu: "Palácio da Bolsa", date: "Mardi 27 oct. • 15h50" },
+      { cat: "famille", fichier: "PXL_20261027_163837694.MP.jpg", lieu: "Jardins du Palais de Cristal", date: "Mardi 27 oct. • 16h38" },
+      { cat: "making-of", fichier: "PXL_20261027_164005281.MP.jpg", lieu: "Jardins du Palais de Cristal", date: "Mardi 27 oct. • 16h40" },
+      { cat: "famille", fichier: "PXL_20261027_164147075.NIGHT~2.jpg", lieu: "Jardins du Palais de Cristal", date: "Mardi 27 oct. • 16h41" },
+      { cat: "famille", fichier: "PXL_20261027_170445662.MP.jpg", lieu: "Jardins du Palais de Cristal", date: "Mardi 27 oct. • 17h04" },
+      { cat: "making-of", fichier: "PXL_20261027_171409619.TS-000.jpg", lieu: "Jardins du Palais de Cristal", date: "Mardi 27 oct. • 17h14" },
+      { cat: "making-of", fichier: "PXL_20261027_171632945.jpg", lieu: "Jardins du Palais de Cristal", date: "Mardi 27 oct. • 17h16" },
+      { cat: "visite", fichier: "PXL_20261027_174051509.jpg", lieu: "Belvédère Palais de Cristal", date: "Mardi 27 oct. • 17h40" },
+      { cat: "visite", fichier: "PXL_20261028_094928424~2.jpg", lieu: "Porto • Matin", date: "Mercredi 28 oct. • 09h49" },
+      { cat: "visite", fichier: "PXL_20261028_095721215.MP~2.jpg", lieu: "Miragaia", date: "Mercredi 28 oct. • 09h57" },
+      { cat: "famille", fichier: "PXL_20261028_101944255~2.jpg", lieu: "Miragaia • Bord du Douro", date: "Mercredi 28 oct. • 10h19" },
+      { cat: "visite", fichier: "PXL_20261028_102024382.MP~2.jpg", lieu: "Miragaia • Bord du Douro", date: "Mercredi 28 oct. • 10h20" },
+      { cat: "famille", fichier: "PXL_20261028_102228712.jpg", lieu: "Miragaia • Bord du Douro", date: "Mercredi 28 oct. • 10h22" },
+      { cat: "making-of", fichier: "PXL_20261028_102340971.PORTRAIT.jpg", lieu: "Miragaia", date: "Mercredi 28 oct. • 10h23" },
+      { cat: "making-of", fichier: "PXL_20261028_102407357.PORTRAIT.jpg", lieu: "Miragaia", date: "Mercredi 28 oct. • 10h24" },
+      { cat: "visite", fichier: "PXL_20261028_102908054~3.jpg", lieu: "Route de Foz do Douro", date: "Mercredi 28 oct. • 10h29" },
+      { cat: "visite", fichier: "PXL_20261028_103508890.jpg", lieu: "Passeio Alegre", date: "Mercredi 28 oct. • 10h35" },
+      { cat: "visite", fichier: "PXL_20261028_105110902~2.jpg", lieu: "Foz do Douro • Océan", date: "Mercredi 28 oct. • 10h51" },
+      { cat: "visite", fichier: "PXL_20261028_105140076~2.jpg", lieu: "Foz do Douro • Océan", date: "Mercredi 28 oct. • 10h51" },
+      { cat: "famille", fichier: "IMG_2564.HEIC", lieu: "Foz do Douro", date: "Mercredi 28 oct. • 10h52" },
+      { cat: "visite", fichier: "PXL_20261028_110823980.jpg", lieu: "Foz do Douro", date: "Mercredi 28 oct. • 11h08" },
+      { cat: "making-of", fichier: "PXL_20261028_112715070~2.jpg", lieu: "Foz do Douro", date: "Mercredi 28 oct. • 11h27" },
+      { cat: "visite", fichier: "PXL_20261028_114828126.MP~2.jpg", lieu: "Foz do Douro", date: "Mercredi 28 oct. • 11h48" },
+      { cat: "visite", fichier: "PXL_20261028_120437774~3.jpg", lieu: "Foz do Douro", date: "Mercredi 28 oct. • 12h04" },
+      { cat: "making-of", fichier: "PXL_20261028_133453030.jpg", lieu: "Matosinhos • Nord", date: "Mercredi 28 oct. • 13h34" },
+      { cat: "visite", fichier: "PXL_20261028_152829235.jpg", lieu: "Porto", date: "Mercredi 28 oct. • 15h28" },
+      { cat: "visite", fichier: "PXL_20261028_161931883.jpg", lieu: "Porto", date: "Mercredi 28 oct. • 16h19" },
+      { cat: "famille", fichier: "IMG_2576.HEIC", lieu: "Porto • Départ", date: "Mercredi 28 oct. • 18h25" },
+      { cat: "famille", fichier: "622f78e3-ddb5-46b6-bb7e-540735490e22.jpg", lieu: "Souvenir Porto", date: "Octobre 2026" }
+    ];
+
+    document.getElementById("drive-btn").href = CONFIG.lienDriveHD;
+
+    function getUrlPhoto(item) {
+      const sansExtension = item.fichier.replace(/\.[^/.]+$/, "");
+      // Cloudinary conserve les points internes (.MP, .PORTRAIT, .TS-000) et ne remplace que ~ par _
+      const publicId = sansExtension.replace(/~/g, "_");
+      return `https://res.cloudinary.com/${CONFIG.cloudName}/image/upload/q_auto,w_900/${publicId}.jpg`;
+    }
+
+    function filtrerGalerie(categorie, btnElement) {
+      if (btnElement) {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btnElement.classList.add("active");
+      }
+
+      const grid = document.getElementById("gallery-grid");
+      grid.innerHTML = "";
+      document.getElementById("browser-notice").style.display = "none";
+
+      const listeFiltree = categorie === "tout"
+        ? PHOTOS
+        : PHOTOS.filter(p => p.cat === categorie);
+
+      document.getElementById("photo-counter").textContent = `${listeFiltree.length} photo${listeFiltree.length > 1 ? 's' : ''}`;
+
+      let erreurs = 0;
+
+      listeFiltree.forEach((item, index) => {
+        const url = getUrlPhoto(item);
+        const div = document.createElement("div");
+        div.className = "gallery-item" + (index === 0 ? " wide" : "");
+        const legendeComplexe = item.legende || item.date || "";
+        div.onclick = () => openLightbox(url, legendeComplexe, item.lieu);
+
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = item.lieu || "Porto 2026";
+        img.loading = "lazy";
+        
+        img.onerror = function() {
+          erreurs++;
+          if (erreurs >= 2) {
+            document.getElementById("browser-notice").style.display = "block";
+          }
+          this.style.display = "none";
+          div.innerHTML = `
+            <div style="padding:12px; text-align:center; font-size:0.78rem; color:#52606D;">
+              <div style="font-size:1.4rem; margin-bottom:4px;">📷</div>
+              <strong>${item.lieu}</strong><br>${item.date}
+            </div>
+          `;
+        };
+
+        div.appendChild(img);
+        if (item.lieu) {
+          div.insertAdjacentHTML("beforeend", `<span class="photo-location-badge">📍 ${item.lieu}</span>`);
+        }
+        grid.appendChild(div);
+      });
+    }
+
+    function openLightbox(url, legende, lieu) {
+      document.getElementById("lightbox-img").src = url;
+      document.getElementById("lightbox-caption").textContent = legende || "";
+      const placeEl = document.getElementById("lightbox-place");
+      if (lieu) {
+        placeEl.textContent = "📍 " + lieu;
+        placeEl.style.display = "inline-block";
+      } else {
+        placeEl.style.display = "none";
+      }
+      document.getElementById("lightbox").classList.add("active");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("active");
+    }
+
+    filtrerGalerie("making-of", document.getElementById("btn-making-of"));
+  </script>
+
+</body>
+</html>
