@@ -7,11 +7,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Porto 2026 • Album Augmenté</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23044E26'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23F2B705'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23C8231D'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+  
   <style>
     :root {
       --pt-green-deep: #044E26;
@@ -19,13 +18,12 @@
       --pt-red-deep: #9E1B16;
       --pt-red: #C8231D;
       --pt-gold: #F2B705;
-      --azulejo-blue: #1B4965;
       --card-bg: rgba(255, 255, 255, 0.96);
       --text-main: #1E293B;
       --text-muted: #52606D;
       --border-light: rgba(255, 255, 255, 0.45);
-      --radius: 22px;
-      --shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
+      --radius: 20px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -39,52 +37,40 @@
       color: var(--text-main);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: 56px;
+      padding-bottom: 48px;
       min-height: 100vh;
     }
 
-    /* Motif discret d'azulejo en frise supérieure */
-    .azulejo-ribbon {
-      height: 10px;
-      width: 100%;
-      background-color: var(--azulejo-blue);
-      background-image: radial-gradient(#FFFFFF 1.5px, transparent 1.5px), radial-gradient(var(--pt-gold) 1.5px, var(--azulejo-blue) 1.5px);
-      background-size: 16px 16px;
-      background-position: 0 0, 8px 8px;
-    }
-
-    .container { max-width: 640px; margin: 0 auto; padding: 0 16px; }
+    .container { max-width: 580px; margin: 0 auto; padding: 0 16px; }
 
     /* --- EN-TÊTE PORTO --- */
     header {
       position: relative;
-      height: 300px;
-      background:
-        linear-gradient(to bottom, rgba(4, 78, 38, 0.35) 0%, rgba(15, 23, 42, 0.50) 55%, rgba(158, 27, 22, 0.88) 100%),
-        url('https://res.cloudinary.com/dk5zffouj/image/upload/f_auto,q_auto,w_1100/PXL_20261026_114413376_2') center/cover no-repeat;
+      height: 290px;
+      background: linear-gradient(to bottom, rgba(4, 78, 38, 0.35), rgba(158, 27, 22, 0.88)),
+                  url('https://res.cloudinary.com/dk5zffouj/image/upload/q_auto,w_1000/PXL_20261026_114413376_2.jpg') center/cover no-repeat;
       background-color: var(--pt-green-deep);
       color: #FFFFFF;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding: 28px 20px;
-      border-bottom-left-radius: 32px;
-      border-bottom-right-radius: 32px;
+      padding: 28px 22px;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
       border-bottom: 5px solid var(--pt-gold);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
       margin-bottom: 22px;
     }
-
-    .header-inner { max-width: 640px; margin: 0 auto; width: 100%; }
 
     .badge-porto {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(0, 0, 0, 0.42);
+      align-self: flex-start;
+      background: rgba(0, 0, 0, 0.35);
       backdrop-filter: blur(8px);
       padding: 6px 14px;
-      border-radius: 999px;
+      border-radius: 20px;
       font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 0.6px;
@@ -96,19 +82,19 @@
 
     header h1 {
       font-family: 'Lora', serif;
-      font-size: 2.25rem;
-      line-height: 1.12;
+      font-size: 2.15rem;
+      line-height: 1.15;
       margin-bottom: 6px;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
+      text-shadow: 0 2px 12px rgba(0,0,0,0.35);
     }
 
-    header p { font-size: 0.94rem; opacity: 0.96; max-width: 480px; }
+    header p { font-size: 0.94rem; opacity: 0.95; }
 
     /* --- CARTES --- */
     .card {
       background: var(--card-bg);
       border-radius: var(--radius);
-      padding: 22px 18px;
+      padding: 22px 20px;
       margin-bottom: 22px;
       box-shadow: var(--shadow);
       border: 1px solid var(--border-light);
@@ -123,27 +109,17 @@
       background: linear-gradient(90deg, var(--pt-green) 0%, var(--pt-green) 36%, var(--pt-gold) 38%, var(--pt-gold) 42%, var(--pt-red) 44%, var(--pt-red) 100%);
     }
 
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
     .section-title {
       font-family: 'Lora', serif;
-      font-size: 1.32rem;
+      font-size: 1.36rem;
       color: var(--pt-green-deep);
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
     }
 
-    .section-header .section-title { margin-bottom: 0; }
-
-    .intro-text { font-size: 0.94rem; color: var(--text-muted); }
+    .intro-text { font-size: 0.95rem; color: var(--text-muted); }
 
     .signature {
       margin-top: 12px;
@@ -151,131 +127,20 @@
       font-style: italic;
       color: var(--pt-red);
       font-weight: 700;
-      font-size: 1.02rem;
+      font-size: 1.04rem;
     }
 
-    /* --- LECTEUR AMBIANCE MUSICALE --- */
-    .music-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: linear-gradient(135deg, #F3F8F5 0%, #FDF8EE 100%);
-      border: 1px solid rgba(11, 110, 56, 0.22);
-      border-radius: 16px;
-      padding: 12px 14px;
-      margin-top: 16px;
+    /* --- ALERTE NAVIGATEUR SI BLOQUÉ --- */
+    .browser-notice {
+      display: none;
+      background: #FFF8E1;
+      border: 1px solid #F2B705;
+      color: #6B4F00;
+      font-size: 0.82rem;
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 14px;
     }
-
-    .music-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
-
-    .music-disc {
-      width: 38px; height: 38px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--pt-green-deep), var(--pt-red));
-      color: #FFF; display: flex; align-items: center; justify-content: center;
-      font-size: 1.1rem; flex-shrink: 0;
-      box-shadow: 0 4px 10px rgba(4, 78, 38, 0.25);
-    }
-
-    .music-disc.playing { animation: spinDisc 6s linear infinite; }
-
-    @keyframes spinDisc {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .music-label { font-size: 0.84rem; font-weight: 700; color: var(--pt-green-deep); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .music-sub { font-size: 0.74rem; color: var(--text-muted); }
-
-    .music-btn {
-      background: var(--pt-green);
-      color: #FFF;
-      border: none;
-      border-radius: 999px;
-      padding: 8px 15px;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: transform 0.15s ease, background 0.2s ease;
-    }
-
-    .music-btn:active { transform: scale(0.96); }
-    .music-btn.active { background: var(--pt-red); }
-
-    /* --- CARROUSEL COUPS DE CŒUR --- */
-    .carousel-wrapper {
-      position: relative;
-      margin-top: 8px;
-    }
-
-    .carousel-track {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
-      padding-bottom: 6px;
-    }
-    .carousel-track::-webkit-scrollbar { display: none; }
-
-    .carousel-slide {
-      flex: 0 0 82%;
-      scroll-snap-align: center;
-      position: relative;
-      border-radius: 18px;
-      overflow: hidden;
-      aspect-ratio: 4 / 3;
-      background: #E2E8F0;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
-      border: 2px solid var(--pt-gold);
-    }
-
-    .carousel-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .carousel-caption {
-      position: absolute;
-      inset: auto 0 0 0;
-      background: linear-gradient(to top, rgba(15, 23, 42, 0.88) 0%, transparent 100%);
-      color: #FFF;
-      padding: 26px 14px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 8px;
-    }
-
-    .carousel-place { font-weight: 700; font-size: 0.88rem; }
-    .carousel-date { font-size: 0.72rem; opacity: 0.85; }
-
-    .carousel-nav {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 10px;
-    }
-
-    .carousel-arrow {
-      width: 34px; height: 34px; border-radius: 50%;
-      border: 1px solid #CBD5E1; background: #FFF; color: var(--pt-green-deep);
-      font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center;
-    }
-
-    .carousel-dots { display: flex; gap: 6px; }
-    .carousel-dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: #CBD5E1; transition: all 0.2s ease;
-    }
-    .carousel-dot.active { width: 20px; border-radius: 999px; background: var(--pt-gold); }
 
     /* --- ONGLETS DE FILTRE --- */
     .filter-bar {
@@ -283,7 +148,7 @@
       gap: 8px;
       overflow-x: auto;
       padding-bottom: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       scrollbar-width: none;
     }
     .filter-bar::-webkit-scrollbar { display: none; }
@@ -294,7 +159,7 @@
       color: var(--text-main);
       border: 1px solid #CBD5E1;
       padding: 9px 15px;
-      border-radius: 999px;
+      border-radius: 22px;
       font-family: inherit;
       font-size: 0.84rem;
       font-weight: 700;
@@ -306,7 +171,7 @@
       background: var(--pt-green);
       color: #FFFFFF;
       border-color: var(--pt-green-deep);
-      box-shadow: 0 4px 12px rgba(11, 110, 56, 0.28);
+      box-shadow: 0 4px 12px rgba(11, 110, 56, 0.3);
     }
 
     .photo-counter {
@@ -325,7 +190,7 @@
 
     .gallery-item {
       position: relative;
-      border-radius: 15px;
+      border-radius: 14px;
       overflow: hidden;
       aspect-ratio: 1 / 1;
       cursor: pointer;
@@ -356,7 +221,7 @@
       bottom: 7px;
       left: 7px;
       right: 7px;
-      background: rgba(4, 78, 38, 0.84);
+      background: rgba(4, 78, 38, 0.85);
       backdrop-filter: blur(4px);
       color: #FFFFFF;
       font-size: 0.7rem;
@@ -369,120 +234,69 @@
       pointer-events: none;
     }
 
-    footer {
-      text-align: center;
-      font-size: 0.82rem;
-      color: rgba(255, 255, 255, 0.90);
-      margin-top: 24px;
-      font-weight: 600;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    /* --- FRISE GPS 7 ÉTAPES --- */
+    .timeline { position: relative; padding-left: 26px; margin-top: 12px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 7px; top: 6px; bottom: 6px;
+      width: 2px; background: linear-gradient(180deg, var(--pt-green), var(--pt-gold), var(--pt-red));
     }
 
-    /* --- LIGHTBOX PLEIN ÉCRAN + TÉLÉCHARGEMENT --- */
+    .step { position: relative; margin-bottom: 22px; }
+    .step:last-child { margin-bottom: 0; }
+
+    .step-dot {
+      position: absolute; left: -26px; top: 5px; width: 15px; height: 15px;
+      border-radius: 50%;
+      background: var(--pt-red); border: 2px solid #FFF;
+      box-shadow: 0 0 0 2px var(--pt-gold);
+    }
+
+    .step-date { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--pt-red); letter-spacing: 0.4px; }
+    .step-title { font-weight: 700; font-size: 1.04rem; color: var(--pt-green-deep); margin: 2px 0 4px; }
+    .step-desc { font-size: 0.89rem; color: var(--text-muted); }
+
+    .map-link {
+      display: inline-flex; align-items: center; gap: 4px; margin-top: 6px;
+      font-size: 0.81rem; font-weight: 700; color: var(--pt-green-deep); text-decoration: none;
+      background: #E8F5EE; padding: 4px 10px; border-radius: 10px;
+    }
+
+    /* --- BOUTON DRIVE --- */
+    .btn-download {
+      display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
+      background: var(--card-bg);
+      color: var(--pt-green-deep); text-decoration: none;
+      font-weight: 700; font-size: 0.98rem; padding: 16px 20px; border-radius: 16px;
+      border-bottom: 5px solid var(--pt-gold);
+      box-shadow: var(--shadow);
+    }
+    .btn-download:active { transform: scale(0.98); }
+
+    footer { text-align: center; font-size: 0.82rem; color: rgba(255,255,255,0.88); margin-top: 28px; font-weight: 500; }
+
+    /* --- LIGHTBOX --- */
     .lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 18, 14, 0.96);
-      z-index: 1000;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 18px;
+      display: none; position: fixed; inset: 0; background: rgba(10, 18, 14, 0.96);
+      z-index: 1000; flex-direction: column; justify-content: center; align-items: center; padding: 20px;
     }
     .lightbox.active { display: flex; }
-
-    .lightbox-stage {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      max-width: 820px;
-    }
-
-    .lightbox img {
-      max-width: 100%;
-      max-height: 68vh;
-      border-radius: 14px;
-      border: 2px solid var(--pt-gold);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
-    }
-
-    .lb-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(255, 255, 255, 0.18);
-      color: #FFF;
-      border: none;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      font-size: 1.3rem;
-      cursor: pointer;
-      backdrop-filter: blur(6px);
-    }
-    .lb-prev { left: 8px; }
-    .lb-next { right: 8px; }
-
-    .lightbox-meta {
-      margin-top: 14px;
-      text-align: center;
-      max-width: 92%;
-    }
-
+    .lightbox img { max-width: 100%; max-height: 74vh; border-radius: 14px; border: 2px solid var(--pt-gold); }
+    .lightbox-meta { margin-top: 14px; text-align: center; max-width: 92%; }
     .lightbox-place {
-      display: inline-block;
-      background: var(--pt-gold);
-      color: #1A1A1A;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 6px;
+      display: inline-block; background: var(--pt-gold); color: #1A1A1A;
+      font-size: 0.76rem; font-weight: 700; padding: 4px 12px; border-radius: 12px; margin-bottom: 6px;
     }
-
-    .lightbox-caption { color: #FFF; font-size: 0.92rem; margin-bottom: 14px; }
-
-    .btn-hd-download {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--pt-green);
-      color: #FFF;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.88rem;
-      padding: 11px 20px;
-      border-radius: 999px;
-      border: 1px solid var(--pt-gold);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-    }
-    .btn-hd-download:active { transform: scale(0.97); }
-
+    .lightbox-caption { color: #FFF; font-size: 0.95rem; }
     .lightbox-close {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      background: rgba(255, 255, 255, 0.18);
-      color: #FFF;
-      border: none;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      font-size: 1.5rem;
-      cursor: pointer;
-      z-index: 1010;
+      position: absolute; top: 18px; right: 18px; background: rgba(255, 255, 255, 0.18);
+      color: #FFF; border: none; width: 42px; height: 42px; border-radius: 50%; font-size: 1.5rem; cursor: pointer;
     }
   </style>
 </head>
 <body>
 
-  <div class="azulejo-ribbon"></div>
-
   <header>
-    <div class="header-inner">
+    <div class="container" style="padding:0; width:100%;">
       <span class="badge-porto">🇵🇹 Porto • 25 au 28 Octobre 2026</span>
       <h1>Escapade à Porto</h1>
       <p>De Bonfim à Foz do Douro, entre azulejos, tramways et fous rires</p>
@@ -491,90 +305,123 @@
 
   <main class="container">
 
-    <!-- 1. MOT D'ACCUEIL + AMBIANCE MUSICALE -->
+    <!-- 1. MOT D'ACCUEIL -->
     <section class="card">
       <h2 class="section-title">👋 Bem-vindos dans les coulisses !</h2>
       <p class="intro-text">
-        Ce livre photo garde nos plus beaux clichés sur papier, mais il manquait les photos inédites, les coulisses de nos poses improbables et la possibilité de télécharger vos photos préférées en haute définition.
+        Ce livre photo garde nos plus beaux clichés sur papier, mais il manquait les photos inédites, les coulisses de nos poses improbables et les petits détails de nos balades. Naviguez entre les catégories et replongez dans ces 4 jours à Porto !
       </p>
       <p class="signature">À notre prochaine aventure ensemble ❤️</p>
-
-      <div class="music-bar">
-        <div class="music-info">
-          <div class="music-disc" id="music-disc">🎶</div>
-          <div>
-            <div class="music-label">Ambiance Douro & Guitare</div>
-            <div class="music-sub" id="music-status">Fond sonore doux pour feuilleter l'album</div>
-          </div>
-        </div>
-        <button class="music-btn" id="music-btn" onclick="toggleAmbiance()">▶ Écouter</button>
-      </div>
     </section>
 
-    <!-- 2. CARROUSEL COUPS DE CŒUR -->
-    <section class="card">
-      <div class="section-header">
-        <h2 class="section-title">✨ Les coups de cœur</h2>
-      </div>
-      <div class="carousel-wrapper">
-        <div class="carousel-track" id="carousel-track"></div>
-        <div class="carousel-nav">
-          <button class="carousel-arrow" onclick="moveCarousel(-1)" aria-label="Précédent">‹</button>
-          <div class="carousel-dots" id="carousel-dots"></div>
-          <button class="carousel-arrow" onclick="moveCarousel(1)" aria-label="Suivant">›</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. LA GALERIE SOUVENIR -->
+    <!-- 2. LA GALERIE SOUVENIR (MAKING-OF PAR DÉFAUT) -->
     <section class="card">
       <h2 class="section-title">📸 La galerie souvenir</h2>
+      
+      <div class="browser-notice" id="browser-notice">
+        ⚠️ <strong>Note :</strong> Certains fichiers ne sont pas encore accessibles sur Cloudinary ou sont bloqués par le navigateur.
+      </div>
 
       <div class="filter-bar" id="filter-bar">
         <button class="filter-btn active" id="btn-making-of" onclick="filtrerGalerie('making-of', this)">🤪 Making-of</button>
-        <button class="filter-btn" id="btn-visite" onclick="filtrerGalerie('visite', this)">🏛️ Visite</button>
         <button class="filter-btn" id="btn-famille" onclick="filtrerGalerie('famille', this)">👨‍👩‍👧‍👦 Famille</button>
+        <button class="filter-btn" id="btn-visite" onclick="filtrerGalerie('visite', this)">🏛️ Visite</button>
+        <button class="filter-btn" id="btn-tout" onclick="filtrerGalerie('tout', this)">✨ Tout</button>
       </div>
       <div class="photo-counter" id="photo-counter"></div>
       <div class="gallery-grid" id="gallery-grid"></div>
     </section>
 
-    <footer>Porto 2026 • Album photo augmenté NFC</footer>
+    <!-- 3. LE PARCOURS À PORTO (APRÈS LES PHOTOS) -->
+    <section class="card">
+      <h2 class="section-title">📍 Notre parcours à Porto</h2>
+      <div class="timeline">
+        <div class="step">
+          <div class="step-dot"></div>
+          <div class="step-date">Dimanche 25 Oct • Soir</div>
+          <div class="step-title">1. Arrivée à Bonfim</div>
+          <p class="step-desc">Installation près de la Rua do Barão de Nova Sintra et première soirée portugaise.</p>
+          <a href="https://maps.google.com/?q=41.146483,-8.592567" target="_blank" class="map-link">📍 Voir sur Google Maps</a>
+        </div>
+        <div class="step">
+          <div class="step-dot"></div>
+          <div class="step-date">Lundi 26 Oct • Matin</div>
+          <div class="step-title">2. Sé do Porto & Gare de São Bento</div>
+          <p class="step-desc">Découverte de la cathédrale, des fresques d'azulejos de São Bento et de l'Avenida dos Aliados.</p>
+          <a href="https://maps.google.com/?q=41.142836,-8.611236" target="_blank" class="map-link">📍 Voir sur Google Maps</a>
+        </div>
+        <div class="step">
+          <div class="step-dot"></div>
+          <div class="step-date">Lundi 26 Oct • Après-midi</div>
+          <div class="step-title">3. Ribeira, Pont Dom-Luís I & Gaia</div>
+          <p class="step-desc">Traversée du pont emblématique, quais de Vila Nova de Gaia et panorama depuis Serra do Pilar.</p>
+          <a href="https://maps.google.com/?q=41.140744,-8.610519" target="_blank" class="map-link">📍 Voir sur Google Maps</a>
+        </div>
+        <div class="step">
+          <div class="step-dot"></div>
+          <div class="step-date">Mardi 27 Oct • Matin</div>
+          <div class="step-title">4. Marché do Bolhão & Santa Catarina</div>
+          <p class="step-desc">Ambiance gourmande au Mercado do Bolhão, façade bleue de la Capela das Almas et rue commerçante.</p>
+          <a href="https://maps.google.com/?q=41.149869,-8.605733" target="_blank" class="map-link">📍 Voir sur Google Maps</a>
+        </div>
+        <div class="step">
+          <div class="step-dot"></div>
+          <div class="step-date">Mardi 27 Oct • Après-midi</div>
+          <div class="step-title">5. Clérigos & Jardins du Palais de Cristal</div>
+          <p class="step-desc">Passage autour de la Torre dos Clérigos puis coucher de soleil dans les jardins surplombant le Douro.</p>
+          <a href="https://maps.google.com/?q=41.144208,-8.621342" target="_blank" class="map-link">📍 Voir sur Google Maps</a>
+        </div>
+        <div class="step">
+          <div class="step-dot"></div>
+          <div class="step-date">Mercredi 28 Oct • Matin</div>
+          <div class="step-title">6. Miragaia & Océan à Foz do Douro</div>
+          <p class="step-desc">Balade le long du fleuve jusqu'à l'embouchure de l'Atlantique face aux vagues de Foz do Douro.</p>
+          <a href="https://maps.google.com/?q=41.147731,-8.667700" target="_blank" class="map-link">📍 Voir sur Google Maps</a>
+        </div>
+        <div class="step">
+          <div class="step-dot"></div>
+          <div class="step-date">Mercredi 28 Oct • Départ</div>
+          <div class="step-title">7. Cap vers Matosinhos & retour</div>
+          <p class="step-desc">Derniers instants au nord de Porto avant de reprendre l'avion, la tête remplie de souvenirs.</p>
+          <a href="https://maps.google.com/?q=41.201664,-8.651342" target="_blank" class="map-link">📍 Voir sur Google Maps</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TÉLÉCHARGEMENT COMPLET -->
+    <a id="drive-btn" href="https://drive.google.com" target="_blank" class="btn-download">
+      <span>📥 Accéder aux 500 photos HD (Drive)</span>
+    </a>
+
+    <footer>Porto 2026 • Album augmenté NFC</footer>
   </main>
 
-  <!-- LIGHTBOX PLEIN ÉCRAN -->
-  <div class="lightbox" id="lightbox" onclick="if(event.target === this) closeLightbox()">
-    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Fermer">&times;</button>
-    <div class="lightbox-stage">
-      <button class="lb-nav lb-prev" onclick="navLightbox(-1)" aria-label="Photo précédente">‹</button>
-      <img id="lightbox-img" src="" alt="Souvenir Porto">
-      <button class="lb-nav lb-next" onclick="navLightbox(1)" aria-label="Photo suivante">›</button>
-    </div>
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" aria-label="Fermer">&times;</button>
+    <img id="lightbox-img" src="" alt="">
     <div class="lightbox-meta">
       <div class="lightbox-place" id="lightbox-place" style="display:none;"></div>
       <p class="lightbox-caption" id="lightbox-caption"></p>
-      <a id="lightbox-download" href="#" download class="btn-hd-download">
-        📥 Télécharger la photo (HD)
-      </a>
     </div>
   </div>
 
   <script>
     const CONFIG = {
-      cloudName: "dk5zffouj"
+      cloudName: "dk5zffouj",
+      lienDriveHD: "https://drive.google.com"
     };
 
     const PHOTOS = [
       { cat: "famille", fichier: "IMG_2450.HEIC", lieu: "Porto", date: "Dimanche 25 oct. • 15h05" },
       { cat: "famille", fichier: "IMG_2454.HEIC", lieu: "Porto", date: "Dimanche 25 oct. • 17h24" },
-      { cat: "famille", fichier: "PXL_20261025_210348788.jpg", lieu: "Bonfim", date: "Dimanche 25 oct. • 21h03", wide: true, featured: true },
+      { cat: "famille", fichier: "PXL_20261025_210348788.jpg", lieu: "Bonfim", date: "Dimanche 25 oct. • 21h03", wide: true },
       { cat: "famille", fichier: "PXL_20261026_091608344.jpg", lieu: "Porto", date: "Lundi 26 oct. • 09h16" },
       { cat: "famille", fichier: "PXL_20261026_092831125.jpg", lieu: "Porto", date: "Lundi 26 oct. • 09h28" },
       { cat: "visite", fichier: "PXL_20261026_094612872.jpg", lieu: "Centre historique", date: "Lundi 26 oct. • 09h46" },
       { cat: "famille", fichier: "PXL_20261026_100002565.jpg", lieu: "Sé do Porto", date: "Lundi 26 oct. • 10h00" },
       { cat: "visite", fichier: "PXL_20261026_100011019.jpg", lieu: "Sé do Porto", date: "Lundi 26 oct. • 10h00" },
       { cat: "visite", fichier: "PXL_20261026_100112681.jpg", lieu: "Sé do Porto", date: "Lundi 26 oct. • 10h01" },
-      { cat: "visite", fichier: "PXL_20261026_100717453.jpg", lieu: "Sé do Porto", date: "Lundi 26 oct. • 10h07", wide: true, featured: true },
+      { cat: "visite", fichier: "PXL_20261026_100717453.jpg", lieu: "Sé do Porto", date: "Lundi 26 oct. • 10h07", wide: true },
       { cat: "visite", fichier: "PXL_20261026_100817159.jpg", lieu: "Sé do Porto", date: "Lundi 26 oct. • 10h08" },
       { cat: "visite", fichier: "PXL_20261026_101538949.jpg", lieu: "Sé do Porto", date: "Lundi 26 oct. • 10h15" },
       { cat: "famille", fichier: "IMG_2474.HEIC", lieu: "Sé do Porto", date: "Lundi 26 oct. • 10h16" },
@@ -586,14 +433,14 @@
       { cat: "famille", fichier: "IMG_2478.HEIC", lieu: "Quartier de la Sé", date: "Lundi 26 oct. • 10h50" },
       { cat: "famille", fichier: "IMG_2479.HEIC", lieu: "Quartier de la Sé", date: "Lundi 26 oct. • 10h52" },
       { cat: "visite", fichier: "PXL_20261026_105932527.MP~2.jpg", lieu: "Gare de São Bento", date: "Lundi 26 oct. • 10h59" },
-      { cat: "visite", fichier: "PXL_20261026_110203300.MP.jpg", lieu: "Gare de São Bento", date: "Lundi 26 oct. • 11h02", featured: true },
+      { cat: "visite", fichier: "PXL_20261026_110203300.MP.jpg", lieu: "Gare de São Bento", date: "Lundi 26 oct. • 11h02" },
       { cat: "visite", fichier: "PXL_20261026_110330150.jpg", lieu: "Gare de São Bento", date: "Lundi 26 oct. • 11h03" },
       { cat: "visite", fichier: "PXL_20261026_111254615.MP.jpg", lieu: "Rue das Flores", date: "Lundi 26 oct. • 11h12" },
       { cat: "visite", fichier: "PXL_20261026_112736672.jpg", lieu: "Cais da Ribeira", date: "Lundi 26 oct. • 11h27" },
       { cat: "famille", fichier: "PXL_20261026_113546488.TS-001.jpg", lieu: "Cais da Ribeira", date: "Lundi 26 oct. • 11h35" },
-      { cat: "famille", fichier: "PXL_20261026_113613846.TS-000.MP~2.jpg", lieu: "Cais da Ribeira", date: "Lundi 26 oct. • 11h36", featured: true },
+      { cat: "famille", fichier: "PXL_20261026_113613846.TS-000.MP~2.jpg", lieu: "Cais da Ribeira", date: "Lundi 26 oct. • 11h36" },
       { cat: "visite", fichier: "PXL_20261026_114234935.jpg", lieu: "Pont Dom-Luís I", date: "Lundi 26 oct. • 11h42" },
-      { cat: "famille", fichier: "PXL_20261026_114339511.jpg", lieu: "Pont Dom-Luís I", date: "Lundi 26 oct. • 11h43", featured: true },
+      { cat: "famille", fichier: "PXL_20261026_114339511.jpg", lieu: "Pont Dom-Luís I", date: "Lundi 26 oct. • 11h43" },
       { cat: "visite", fichier: "PXL_20261026_114413376~2.jpg", lieu: "Pont Dom-Luís I", date: "Lundi 26 oct. • 11h44" },
       { cat: "visite", fichier: "PXL_20261026_114657199.jpg", lieu: "Pont Dom-Luís I", date: "Lundi 26 oct. • 11h46" },
       { cat: "famille", fichier: "PXL_20261026_115100993.jpg", lieu: "Vila Nova de Gaia", date: "Lundi 26 oct. • 11h51" },
@@ -622,11 +469,11 @@
       { cat: "making-of", fichier: "IMG_2530.HEIC", lieu: "Pont Dom-Luís I", date: "Lundi 26 oct. • 16h36", wide: true },
       { cat: "visite", fichier: "PXL_20261026_163802640~2.jpg", lieu: "Batalha • Porto", date: "Lundi 26 oct. • 16h38" },
       { cat: "famille", fichier: "PXL_20261026_164126125.jpg", lieu: "Batalha • Porto", date: "Lundi 26 oct. • 16h41" },
-      { cat: "making-of", fichier: "PXL_20261026_164415328.jpg", lieu: "Batalha • Porto", date: "Lundi 26 oct. • 16h44", featured: true },
+      { cat: "making-of", fichier: "PXL_20261026_164415328.jpg", lieu: "Batalha • Porto", date: "Lundi 26 oct. • 16h44" },
       { cat: "visite", fichier: "PXL_20261026_170029677~3.jpg", lieu: "Centre de Porto", date: "Lundi 26 oct. • 17h00" },
       { cat: "visite", fichier: "PXL_20261026_171850901.jpg", lieu: "Centre de Porto", date: "Lundi 26 oct. • 17h18" },
       { cat: "visite", fichier: "PXL_20261027_095148833.MP.jpg", lieu: "Mercado do Bolhão", date: "Mardi 27 oct. • 09h51" },
-      { cat: "visite", fichier: "PXL_20261027_100144349.MP.jpg", lieu: "Capela das Almas", date: "Mardi 27 oct. • 10h01", featured: true },
+      { cat: "visite", fichier: "PXL_20261027_100144349.MP.jpg", lieu: "Capela das Almas", date: "Mardi 27 oct. • 10h01" },
       { cat: "visite", fichier: "PXL_20261027_100203022.PANO~2.jpg", lieu: "Capela das Almas", date: "Mardi 27 oct. • 10h02" },
       { cat: "visite", fichier: "PXL_20261027_100320665~2.jpg", lieu: "Capela das Almas", date: "Mardi 27 oct. • 10h03" },
       { cat: "visite", fichier: "PXL_20261027_100405440.jpg", lieu: "Rua de Santa Catarina", date: "Mardi 27 oct. • 10h04" },
@@ -653,7 +500,7 @@
       { cat: "famille", fichier: "PXL_20261027_170445662.MP.jpg", lieu: "Jardins du Palais de Cristal", date: "Mardi 27 oct. • 17h04" },
       { cat: "making-of", fichier: "PXL_20261027_171409619.TS-000.jpg", lieu: "Jardins du Palais de Cristal", date: "Mardi 27 oct. • 17h14" },
       { cat: "making-of", fichier: "PXL_20261027_171632945.jpg", lieu: "Jardins du Palais de Cristal", date: "Mardi 27 oct. • 17h16" },
-      { cat: "visite", fichier: "PXL_20261027_174051509.jpg", lieu: "Belvédère Palais de Cristal", date: "Mardi 27 oct. • 17h40", featured: true },
+      { cat: "visite", fichier: "PXL_20261027_174051509.jpg", lieu: "Belvédère Palais de Cristal", date: "Mardi 27 oct. • 17h40" },
       { cat: "visite", fichier: "PXL_20261028_094928424~2.jpg", lieu: "Porto • Matin", date: "Mercredi 28 oct. • 09h49" },
       { cat: "visite", fichier: "PXL_20261028_095721215.MP~2.jpg", lieu: "Miragaia", date: "Mercredi 28 oct. • 09h57" },
       { cat: "famille", fichier: "PXL_20261028_101944255~2.jpg", lieu: "Miragaia • Bord du Douro", date: "Mercredi 28 oct. • 10h19" },
@@ -677,117 +524,13 @@
       { cat: "famille", fichier: "622f78e3-ddb5-46b6-bb7e-540735490e22.jpg", lieu: "Souvenir Porto", date: "Octobre 2026" }
     ];
 
-    /* --- GESTION DES URL CLOUDINARY & SECOURS EN CASCADE --- */
-    function getUrlCandidates(item) {
-      const base = item.fichier.replace(/\.[^/.]+$/, "");
-      const standard = base.replace(/~/g, "_");
-      const sansSuffixe = standard.replace(/\.(MP|PORTRAIT|PANO|NIGHT|TS-\d+)$/i, "");
-      const ids = [...new Set([standard, sansSuffixe])];
+    document.getElementById("drive-btn").href = CONFIG.lienDriveHD;
 
-      const urls = [];
-      ids.forEach(id => {
-        urls.push(`https://res.cloudinary.com/${CONFIG.cloudName}/image/upload/f_auto,q_auto,w_900/${id}`);
-      });
-      ids.forEach(id => {
-        urls.push(`https://res.cloudinary.com/${CONFIG.cloudName}/video/upload/f_jpg,q_auto,w_900/${id}.jpg`);
-      });
-      return urls;
-    }
-
-    function getDownloadUrl(item) {
-      const base = item.fichier.replace(/\.[^/.]+$/, "").replace(/~/g, "_");
-      return `https://res.cloudinary.com/${CONFIG.cloudName}/image/upload/fl_attachment,f_jpg,q_95/${base}`;
-    }
-
-    function attachImageWithFallback(imgEl, item, onAllFailed) {
-      const urls = getUrlCandidates(item);
-      let attempt = 0;
-      imgEl.src = urls[0];
-      imgEl.onerror = function() {
-        attempt++;
-        if (attempt < urls.length) {
-          imgEl.src = urls[attempt];
-        } else if (onAllFailed) {
-          onAllFailed();
-        }
-      };
-    }
-
-    /* --- CARROUSEL COUPS DE CŒUR --- */
-    const featuredPhotos = PHOTOS.filter(p => p.featured);
-    let currentCarouselIdx = 0;
-
-    function initCarousel() {
-      const track = document.getElementById("carousel-track");
-      const dots = document.getElementById("carousel-dots");
-      track.innerHTML = "";
-      dots.innerHTML = "";
-
-      featuredPhotos.forEach((item, idx) => {
-        const slide = document.createElement("div");
-        slide.className = "carousel-slide";
-        slide.onclick = () => openLightboxFromList(featuredPhotos, idx);
-
-        const img = document.createElement("img");
-        img.alt = item.lieu;
-        img.loading = "lazy";
-        attachImageWithFallback(img, item, () => { slide.remove(); });
-
-        slide.appendChild(img);
-        slide.insertAdjacentHTML("beforeend", `
-          <div class="carousel-caption">
-            <div>
-              <div class="carousel-place">📍 ${item.lieu}</div>
-              <div class="carousel-date">${item.date}</div>
-            </div>
-          </div>
-        `);
-        track.appendChild(slide);
-
-        const dot = document.createElement("div");
-        dot.className = "carousel-dot" + (idx === 0 ? " active" : "");
-        dots.appendChild(dot);
-      });
-
-      track.addEventListener("scroll", () => {
-        const slideWidth = track.firstElementChild ? track.firstElementChild.offsetWidth + 12 : 1;
-        const active = Math.round(track.scrollLeft / slideWidth);
-        if (active !== currentCarouselIdx && active >= 0 && active < featuredPhotos.length) {
-          currentCarouselIdx = active;
-          updateCarouselDots();
-        }
-      }, { passive: true });
-    }
-
-    function updateCarouselDots() {
-      document.querySelectorAll(".carousel-dot").forEach((d, i) => {
-        d.classList.toggle("active", i === currentCarouselIdx);
-      });
-    }
-
-    function moveCarousel(dir) {
-      const track = document.getElementById("carousel-track");
-      if (!track.firstElementChild) return;
-      currentCarouselIdx = (currentCarouselIdx + dir + featuredPhotos.length) % featuredPhotos.length;
-      const slideWidth = track.firstElementChild.offsetWidth + 12;
-      track.scrollTo({ left: currentCarouselIdx * slideWidth, behavior: "smooth" });
-      updateCarouselDots();
-    }
-
-    /* --- GALERIE & FILTRES --- */
-    let currentFilteredList = [];
-    let lightboxList = [];
-    let lightboxIndex = 0;
-
-    function updateFilterLabels() {
-      const counts = {
-        visite: PHOTOS.filter(p => p.cat === "visite").length,
-        famille: PHOTOS.filter(p => p.cat === "famille").length,
-        "making-of": PHOTOS.filter(p => p.cat === "making-of").length
-      };
-      document.getElementById("btn-making-of").textContent = `🤪 Making-of (${counts["making-of"]})`;
-      document.getElementById("btn-visite").textContent = `🏛️ Visite (${counts.visite})`;
-      document.getElementById("btn-famille").textContent = `👨‍👩‍👧‍👦 Famille (${counts.famille})`;
+    function getUrlPhoto(item) {
+      const sansExtension = item.fichier.replace(/\.[^/.]+$/, "");
+      // Cloudinary conserve les points internes (.MP, .PORTRAIT, .TS-000) et ne remplace que ~ par _
+      const publicId = sansExtension.replace(/~/g, "_");
+      return `https://res.cloudinary.com/${CONFIG.cloudName}/image/upload/q_auto,w_900/${publicId}.jpg`;
     }
 
     function filtrerGalerie(categorie, btnElement) {
@@ -798,24 +541,41 @@
 
       const grid = document.getElementById("gallery-grid");
       grid.innerHTML = "";
+      document.getElementById("browser-notice").style.display = "none";
 
-      currentFilteredList = PHOTOS.filter(p => p.cat === categorie);
+      const listeFiltree = categorie === "tout"
+        ? PHOTOS
+        : PHOTOS.filter(p => p.cat === categorie);
 
-      document.getElementById("photo-counter").textContent =
-        `${currentFilteredList.length} photo${currentFilteredList.length > 1 ? 's' : ''}`;
+      document.getElementById("photo-counter").textContent = `${listeFiltree.length} photo${listeFiltree.length > 1 ? 's' : ''}`;
 
-      currentFilteredList.forEach((item, index) => {
+      let erreurs = 0;
+
+      listeFiltree.forEach((item, index) => {
+        const url = getUrlPhoto(item);
         const div = document.createElement("div");
-        div.className = "gallery-item" + (item.wide || index === 0 ? " wide" : "");
-        div.onclick = () => openLightboxFromList(currentFilteredList, index);
+        div.className = "gallery-item" + (index === 0 ? " wide" : "");
+        const legendeComplexe = item.legende || item.date || "";
+        div.onclick = () => openLightbox(url, legendeComplexe, item.lieu);
 
         const img = document.createElement("img");
+        img.src = url;
         img.alt = item.lieu || "Porto 2026";
         img.loading = "lazy";
-
-        attachImageWithFallback(img, item, () => {
-          div.remove();
-        });
+        
+        img.onerror = function() {
+          erreurs++;
+          if (erreurs >= 2) {
+            document.getElementById("browser-notice").style.display = "block";
+          }
+          this.style.display = "none";
+          div.innerHTML = `
+            <div style="padding:12px; text-align:center; font-size:0.78rem; color:#52606D;">
+              <div style="font-size:1.4rem; margin-bottom:4px;">📷</div>
+              <strong>${item.lieu}</strong><br>${item.date}
+            </div>
+          `;
+        };
 
         div.appendChild(img);
         if (item.lieu) {
@@ -825,125 +585,25 @@
       });
     }
 
-    /* --- LIGHTBOX AVEC NAVIGATION & TÉLÉCHARGEMENT HD --- */
-    function openLightboxFromList(list, index) {
-      lightboxList = list;
-      lightboxIndex = index;
-      renderLightbox();
-      document.getElementById("lightbox").classList.add("active");
-    }
-
-    function renderLightbox() {
-      const item = lightboxList[lightboxIndex];
-      if (!item) return;
-
-      const imgEl = document.getElementById("lightbox-img");
-      attachImageWithFallback(imgEl, item);
-
+    function openLightbox(url, legende, lieu) {
+      document.getElementById("lightbox-img").src = url;
+      document.getElementById("lightbox-caption").textContent = legende || "";
       const placeEl = document.getElementById("lightbox-place");
-      if (item.lieu) {
-        placeEl.textContent = "📍 " + item.lieu;
+      if (lieu) {
+        placeEl.textContent = "📍 " + lieu;
         placeEl.style.display = "inline-block";
       } else {
         placeEl.style.display = "none";
       }
-
-      document.getElementById("lightbox-caption").textContent = item.date || "";
-
-      const dlBtn = document.getElementById("lightbox-download");
-      dlBtn.href = getDownloadUrl(item);
-      dlBtn.setAttribute("download", `Porto2026_${item.lieu.replace(/\s+/g, "_")}_${lightboxIndex + 1}.jpg`);
-    }
-
-    function navLightbox(dir) {
-      lightboxIndex = (lightboxIndex + dir + lightboxList.length) % lightboxList.length;
-      renderLightbox();
+      document.getElementById("lightbox").classList.add("active");
     }
 
     function closeLightbox() {
       document.getElementById("lightbox").classList.remove("active");
     }
 
-    document.addEventListener("keydown", (e) => {
-      if (!document.getElementById("lightbox").classList.contains("active")) return;
-      if (e.key === "Escape") closeLightbox();
-      if (e.key === "ArrowRight") navLightbox(1);
-      if (e.key === "ArrowLeft") navLightbox(-1);
-    });
-
-    /* --- AMBIANCE SONORE DOUCE (WEB AUDIO API) --- */
-    let audioCtx = null;
-    let ambientTimer = null;
-    let isPlaying = false;
-
-    function toggleAmbiance() {
-      const btn = document.getElementById("music-btn");
-      const disc = document.getElementById("music-disc");
-      const status = document.getElementById("music-status");
-
-      if (isPlaying) {
-        clearInterval(ambientTimer);
-        isPlaying = false;
-        btn.textContent = "▶ Écouter";
-        btn.classList.remove("active");
-        disc.classList.remove("playing");
-        status.textContent = "En pause";
-        return;
-      }
-
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
-
-      const chords = [
-        [293.66, 349.23, 440.00, 587.33],
-        [261.63, 329.63, 392.00, 523.25],
-        [233.08, 293.66, 349.23, 466.16],
-        [220.00, 277.18, 329.63, 440.00]
-      ];
-      let step = 0;
-
-      function playPluck(freq, delay) {
-        if (!audioCtx || !isPlaying) return;
-        const now = audioCtx.currentTime + delay;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(freq, now);
-
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(0.045, now + 0.04);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
-
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 1.85);
-      }
-
-      isPlaying = true;
-      btn.textContent = "⏸ Pause";
-      btn.classList.add("active");
-      disc.classList.add("playing");
-      status.textContent = "Lecture en cours…";
-
-      const playMeasure = () => {
-        const chord = chords[step % chords.length];
-        chord.forEach((note, i) => playPluck(note, i * 0.45));
-        step++;
-      };
-
-      playMeasure();
-      ambientTimer = setInterval(playMeasure, 2200);
-    }
-
-    /* --- INITIALISATION --- */
-    updateFilterLabels();
-    initCarousel();
     filtrerGalerie("making-of", document.getElementById("btn-making-of"));
   </script>
+
 </body>
 </html>
