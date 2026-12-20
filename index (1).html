@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#044E26">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Porto 2026 • Album Augmenté</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23044E26'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23F2B705'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23C8231D'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --pt-green-deep: #044E26;
+      --pt-green: #0B6E38;
+      --pt-red-deep: #9E1B16;
+      --pt-red: #C8231D;
+      --pt-gold: #F2B705;
+      --azulejo-blue: #1B4965;
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --text-main: #1E293B;
+      --text-muted: #52606D;
+      --border-light: rgba(255, 255, 255, 0.45);
+      --radius: 22px;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background:
+        radial-gradient(circle at 38% 18%, rgba(242, 183, 5, 0.34) 0%, transparent 45%),
+        linear-gradient(115deg, var(--pt-green-deep) 0%, var(--pt-green) 34%, #B57F12 39%, var(--pt-red) 45%, var(--pt-red-deep) 100%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 56px;
+      min-height: 100vh;
+    }
+
+    /* Motif discret d'azulejo en frise supérieure */
+    .azulejo-ribbon {
+      height: 10px;
+      width: 100%;
+      background-color: var(--azulejo-blue);
+      background-image: radial-gradient(#FFFFFF 1.5px, transparent 1.5px), radial-gradient(var(--pt-gold) 1.5px, var(--azulejo-blue) 1.5px);
+      background-size: 16px 16px;
+      background-position: 0 0, 8px 8px;
+    }
+
+    .container { max-width: 640px; margin: 0 auto; padding: 0 16px; }
+
+    /* --- EN-TÊTE PORTO --- */
+    header {
+      position: relative;
+      height: 300px;
+      background:
+        linear-gradient(to bottom, rgba(4, 78, 38, 0.35) 0%, rgba(15, 23, 42, 0.50) 55%, rgba(158, 27, 22, 0.88) 100%),
+        url('https://res.cloudinary.com/dk5zffouj/image/upload/f_auto,q_auto,w_1100/PXL_20261026_114413376_2') center/cover no-repeat;
+      background-color: var(--pt-green-deep);
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px 20px;
+      border-bottom-left-radius: 32px;
+      border-bottom-right-radius: 32px;
+      border-bottom: 5px solid var(--pt-gold);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+      margin-bottom: 22px;
+    }
+
+    .header-inner { max-width: 640px; margin: 0 auto; width: 100%; }
+
+    .badge-porto {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(8px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      border: 1px solid var(--pt-gold);
+      color: #FFF;
+    }
+
+    header h1 {
+      font-family: 'Lora', serif;
+      font-size: 2.25rem;
+      line-height: 1.12;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    header p { font-size: 0.94rem; opacity: 0.96; max-width: 480px; }
+
+    /* --- CARTES --- */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-light);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 5px;
+      background: linear-gradient(90deg, var(--pt-green) 0%, var(--pt-green) 36%, var(--pt-gold) 38%, var(--pt-gold) 42%, var(--pt-red) 44%, var(--pt-red) 100%);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Lora', serif;
+      font-size: 1.32rem;
+      color: var(--pt-green-deep);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .section-header .section-title { margin-bottom: 0; }
+
+    .intro-text { font-size: 0.94rem; color: var(--text-muted); }
+
+    .help-text {
+      margin-top: 14px;
+      background: #F3F8F5;
+      border: 1px solid rgba(11, 110, 56, 0.25);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    .loading-text { font-size: 0.92rem; color: var(--text-muted); padding: 18px 4px; text-align: center; }
+
+    .signature {
+      margin-top: 12px;
+      font-family: 'Lora', serif;
+      font-style: italic;
+      color: var(--pt-red);
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    /* --- LECTEUR AMBIANCE MUSICALE --- */
+    .music-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, #F3F8F5 0%, #FDF8EE 100%);
+      border: 1px solid rgba(11, 110, 56, 0.22);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-top: 16px;
+    }
+
+    .music-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+    .music-disc {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--pt-green-deep), var(--pt-red));
+      color: #FFF; display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(4, 78, 38, 0.25);
+    }
+
+    .music-disc.playing { animation: spinDisc 6s linear infinite; }
+
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .music-label { font-size: 0.84rem; font-weight: 700; color: var(--pt-green-deep); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .music-sub { font-size: 0.74rem; color: var(--text-muted); }
+
+    .music-btn {
+      background: var(--pt-green);
+      color: #FFF;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      min-height: 44px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .music-btn:active { transform: scale(0.96); }
+    .music-btn.active { background: var(--pt-red); }
+
+    /* --- CARROUSEL COUPS DE CŒUR --- */
+    .carousel-wrapper {
+      position: relative;
+      margin-top: 8px;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding-bottom: 6px;
+    }
+    .carousel-track::-webkit-scrollbar { display: none; }
+
+    .carousel-slide {
+      flex: 0 0 82%;
+      scroll-snap-align: center;
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: #E2E8F0;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+      border: 2px solid var(--pt-gold);
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .carousel-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.88) 0%, transparent 100%);
+      color: #FFF;
+      padding: 26px 14px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .carousel-place { font-weight: 700; font-size: 0.88rem; }
+    .carousel-date { font-size: 0.72rem; opacity: 0.85; }
+
+    .carousel-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .carousel-arrow {
+      width: 44px; height: 44px; border-radius: 50%;
+      font-size: 1.2rem;
+      border: 1px solid #CBD5E1; background: #FFF; color: var(--pt-green-deep);
+      font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+
+    .carousel-dots { display: flex; gap: 6px; align-items: center; min-height: 44px; }
+    .carousel-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #CBD5E1; transition: all 0.2s ease;
+    }
+    .carousel-dot.active { width: 20px; border-radius: 999px; background: var(--pt-gold); }
+
+    /* --- ONGLETS DE FILTRE --- */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+
+    .filter-btn {
+      flex: 0 0 auto;
+      background: #F1F5F9;
+      color: var(--text-main);
+      border: 1px solid #CBD5E1;
+      padding: 11px 16px;
+      min-height: 44px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--pt-green);
+      color: #FFFFFF;
+      border-color: var(--pt-green-deep);
+      box-shadow: 0 4px 12px rgba(11, 110, 56, 0.28);
+    }
+
+    .photo-counter {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    /* --- GALERIE PHOTO --- */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      cursor: pointer;
+      background: linear-gradient(135deg, #E8F3EC, #FCECEB);
+      border: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-item.wide {
+      grid-column: span 2;
+      aspect-ratio: 16 / 10;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:active img { transform: scale(0.97); }
+
+    .photo-location-badge {
+      position: absolute;
+      bottom: 7px;
+      left: 7px;
+      right: 7px;
+      background: rgba(4, 78, 38, 0.84);
+      backdrop-filter: blur(4px);
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.90);
+      margin-top: 24px;
+      font-weight: 600;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    /* --- LIGHTBOX PLEIN ÉCRAN + TÉLÉCHARGEMENT --- */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 18, 14, 0.96);
+      z-index: 1000;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+    }
+    .lightbox.active { display: flex; }
+
+    .lightbox-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 820px;
+    }
+
+    .lightbox img, .lightbox video {
+      max-width: 100%;
+      max-height: 68vh;
+      border-radius: 14px;
+      border: 2px solid var(--pt-gold);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-unavailable {
+      display: none;
+      max-width: 420px;
+      text-align: center;
+      color: #FFF;
+      background: rgba(255, 255, 255, 0.10);
+      border: 2px dashed var(--pt-gold);
+      border-radius: 14px;
+      padding: 36px 24px;
+      font-size: 1rem;
+    }
+
+    .lightbox-counter { color: rgba(255, 255, 255, 0.85); font-size: 0.85rem; font-weight: 700; margin-bottom: 8px; }
+
+    .lightbox-music {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFF;
+      border: none;
+      min-height: 48px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 1010;
+    }
+
+    .back-to-top {
+      display: none;
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--pt-gold);
+      background: var(--pt-green-deep);
+      color: #FFF;
+      font-size: 1.3rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      z-index: 900;
+    }
+    .back-to-top.visible { display: block; }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFF;
+      border: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+    .lb-prev { left: 8px; }
+    .lb-next { right: 8px; }
+
+    .lightbox-meta {
+      margin-top: 14px;
+      text-align: center;
+      max-width: 92%;
+    }
+
+    .lightbox-place {
+      display: inline-block;
+      background: var(--pt-gold);
+      color: #1A1A1A;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .lightbox-caption { color: #FFF; font-size: 0.92rem; margin-bottom: 14px; }
+
+    .btn-hd-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--pt-green);
+      color: #FFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 13px 22px;
+      min-height: 48px;
+      border-radius: 999px;
+      border: 1px solid var(--pt-gold);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    .btn-hd-download:active { transform: scale(0.97); }
+
+    .lightbox-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFF;
+      border: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      cursor: pointer;
+      z-index: 1010;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="azulejo-ribbon"></div>
+
+  <header>
+    <div class="header-inner">
+      <span class="badge-porto">🇵🇹 Porto • 25 au 28 Octobre 2026</span>
+      <h1>Escapade à Porto</h1>
+      <p>De Bonfim à Foz do Douro, entre azulejos, tramways et fous rires</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. MOT D'ACCUEIL + AMBIANCE MUSICALE -->
+    <section class="card">
+      <h2 class="section-title">👋 Bem-vindos dans les coulisses !</h2>
+      <p class="intro-text">
+        Ce livre photo garde nos plus beaux clichés sur papier, mais il manquait les photos inédites, les coulisses de nos poses improbables et la possibilité de télécharger vos photos préférées en haute définition.
+      </p>
+      <p class="signature">À notre prochaine aventure ensemble ❤️</p>
+      <p class="help-text">👆 <strong>Comment ça marche :</strong> touchez une photo pour la voir en grand, puis touchez « Télécharger la photo (HD) » pour la garder sur votre téléphone. Sur iPhone, la photo téléchargée se range dans l'application <strong>Fichiers</strong> (dossier Téléchargements).</p>
+
+      <div class="music-bar">
+        <div class="music-info">
+          <div class="music-disc" id="music-disc">🎶</div>
+          <div>
+            <div class="music-label">Ambiance Douro & Guitare</div>
+            <div class="music-sub" id="music-status">Fond sonore doux pour feuilleter l'album</div>
+          </div>
+        </div>
+        <button class="music-btn" id="music-btn" onclick="toggleAmbiance()">▶ Écouter</button>
+      </div>
+    </section>
+
+    <!-- 2. CARROUSEL COUPS DE CŒUR -->
+    <section class="card">
+      <div class="section-header">
+        <h2 class="section-title">✨ Les coups de cœur</h2>
+      </div>
+      <div class="carousel-wrapper">
+        <div class="carousel-track" id="carousel-track"><p class="loading-text">Chargement des photos…</p></div>
+        <div class="carousel-nav">
+          <button class="carousel-arrow" onclick="moveCarousel(-1)" aria-label="Précédent">‹</button>
+          <div class="carousel-dots" id="carousel-dots"></div>
+          <button class="carousel-arrow" onclick="moveCarousel(1)" aria-label="Suivant">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LA GALERIE SOUVENIR -->
+    <section class="card">
+      <h2 class="section-title">📸 La galerie souvenir</h2>
+
+      <div class="filter-bar" id="filter-bar">
+        <button class="filter-btn active" id="btn-making-of" onclick="filtrerGalerie('making-of', this)">🤪 Making-of</button>
+        <button class="filter-btn" id="btn-visite" onclick="filtrerGalerie('visite', this)">🏛️ Visite</button>
+        <button class="filter-btn" id="btn-famille" onclick="filtrerGalerie('famille', this)">👨‍👩‍👧‍👦 Famille</button>
+      </div>
+      <div class="photo-counter" id="photo-counter"></div>
+      <div class="gallery-grid" id="gallery-grid"><p class="loading-text">Chargement des photos…</p></div>
+    </section>
+
+    <footer>Porto 2026 • Album photo augmenté NFC</footer>
+  </main>
+
+  <button class="back-to-top" id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Retour en haut de la page">↑</button>
+
+  <!-- LIGHTBOX PLEIN ÉCRAN -->
+  <div class="lightbox" id="lightbox" onclick="if(event.target === this) closeLightbox()">
+    <button class="lightbox-music" id="lightbox-music-btn" onclick="toggleAmbiance()">🎶 Musique</button>
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Fermer">&times;</button>
+    <div class="lightbox-stage">
+      <button class="lb-nav lb-prev" onclick="navLightbox(-1)" aria-label="Photo précédente">‹</button>
+      <img id="lightbox-img" src="" alt="Souvenir Porto">
+      <video id="lightbox-video" controls playsinline style="display:none;"></video>
+      <div class="lightbox-unavailable" id="lightbox-unavailable">📷<br>Cette photo n'est pas disponible pour le moment.<br>Utilisez les flèches pour continuer la visite.</div>
+      <button class="lb-nav lb-next" onclick="navLightbox(1)" aria-label="Photo suivante">›</button>
+    </div>
+    <div class="lightbox-meta">
+      <div class="lightbox-place" id="lightbox-place" style="display:none;"></div>
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+      <div class="lightbox-counter" id="lightbox-counter"></div>
+      <a id="lightbox-download" href="#" download class="btn-hd-download">
+        📥 Télécharger la photo (HD)
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      cloudName: "dk5zffouj"
+    };
+
+    const PHOTOS = [
+      { cat: "famille", fichier: "IMG_2450.HEIC", lieu: "Porto", date: "Dimanche 25 oct. • 15h05" },
+      { cat: "famille", fichier: "IMG_2454.HEIC", lieu: "Porto", date: "Dimanche 25 oct. • 17h24" },
+      { cat: "famille", fichier: "PXL_20261025_210348788.jpg", lieu: "Bonfim", date: "Dimanche 25 oct. • 21h03", wide: true, featured: true },
+      { cat: "famille", fichier: "PXL_20261026_091608344.jpg", lieu: "Porto", date: "Lundi 26 oct. • 09h16" },
+      { cat: "famille", fichier: "PXL_20261026_092831125.jpg", lieu: "Porto", date: "Lundi 26 oct. • 09h28" },
+      { cat: "visite", fichier: "PXL_20261026_094612872.jpg", lieu: "Centre historique", date: "Lundi 26 oct. • 09h46" },
+      { cat: "famille", fichier: "PXL_20261026_100002565.jpg", lieu: "Sé do Porto", date: "Lundi 26 oct. • 10h00" },
+      { cat: "visite", fichier: "PXL_20261026_100011019.jpg", lieu: "Sé do Porto", date: "Lundi 26 oct. • 10h00" },
+      { cat: "visite", fichier: "PXL_20261026_100112681.jpg", lieu: "Sé do Porto", date: "Lundi 26 oct. • 10h01" },
+      { cat: "visite", fichier: "PXL_20261026_100717453.jpg", lieu: "Sé do Porto", date: "Lundi 26 oct. • 10h07", wide: true, featured: true },
+      { cat: "visite", fichier: "PXL_20261026_100817159.jpg", lieu: "Sé do Porto", date: "Lundi 26 oct. • 10h08" },
+      { cat: "visite", fichier: "PXL_20261026_101538949.jpg", lieu: "Sé do Porto", date: "Lundi 26 oct. • 10h15" },
+      { cat: "famille", fichier: "IMG_2474.HEIC", lieu: "Sé do Porto", date: "Lundi 26 oct. • 10h16" },
+      { cat: "visite", fichier: "PXL_20261026_101948526.jpg", lieu: "Sé do Porto", date: "Lundi 26 oct. • 10h19" },
+      { cat: "visite", fichier: "PXL_20261026_102316974.jpg", lieu: "Sé do Porto • Cloître", date: "Lundi 26 oct. • 10h23" },
+      { cat: "famille", fichier: "PXL_20261026_102447243.MP.jpg", lieu: "Sé do Porto", date: "Lundi 26 oct. • 10h24" },
+      { cat: "visite", fichier: "PXL_20261026_102919347.jpg", lieu: "Terreiro da Sé", date: "Lundi 26 oct. • 10h29" },
+      { cat: "visite", fichier: "PXL_20261026_103250223.jpg", lieu: "Terreiro da Sé", date: "Lundi 26 oct. • 10h32" },
+      { cat: "famille", fichier: "IMG_2478.HEIC", lieu: "Quartier de la Sé", date: "Lundi 26 oct. • 10h50" },
+      { cat: "famille", fichier: "IMG_2479.HEIC", lieu: "Quartier de la Sé", date: "Lundi 26 oct. • 10h52" },
+      { cat: "visite", fichier: "PXL_20261026_105932527.MP~2.jpg", lieu: "Gare de São Bento", date: "Lundi 26 oct. • 10h59" },
+      { cat: "visite", fichier: "PXL_20261026_110203300.MP.jpg", lieu: "Gare de São Bento", date: "Lundi 26 oct. • 11h02", featured: true },
+      { cat: "visite", fichier: "PXL_20261026_110330150.jpg", lieu: "Gare de São Bento", date: "Lundi 26 oct. • 11h03" },
+      { cat: "visite", fichier: "PXL_20261026_111254615.MP.jpg", lieu: "Rue das Flores", date: "Lundi 26 oct. • 11h12" },
+      { cat: "visite", fichier: "PXL_20261026_112736672.jpg", lieu: "Cais da Ribeira", date: "Lundi 26 oct. • 11h27" },
+      { cat: "famille", fichier: "PXL_20261026_113546488.TS-001.jpg", lieu: "Cais da Ribeira", date: "Lundi 26 oct. • 11h35" },
+      { cat: "famille", fichier: "PXL_20261026_113613846.TS-000.MP~2.jpg", lieu: "Cais da Ribeira", date: "Lundi 26 oct. • 11h36", featured: true },
+      { cat: "visite", fichier: "PXL_20261026_114234935.jpg", lieu: "Pont Dom-Luís I", date: "Lundi 26 oct. • 11h42" },
+      { cat: "famille", fichier: "PXL_20261026_114339511.jpg", lieu: "Pont Dom-Luís I", date: "Lundi 26 oct. • 11h43", featured: true },
+      { cat: "visite", fichier: "PXL_20261026_114413376~2.jpg", lieu: "Pont Dom-Luís I", date: "Lundi 26 oct. • 11h44" },
+      { cat: "visite", fichier: "PXL_20261026_114657199.jpg", lieu: "Pont Dom-Luís I", date: "Lundi 26 oct. • 11h46" },
+      { cat: "famille", fichier: "PXL_20261026_115100993.jpg", lieu: "Vila Nova de Gaia", date: "Lundi 26 oct. • 11h51" },
+      { cat: "visite", fichier: "PXL_20261026_115402425.MP.jpg", lieu: "Vila Nova de Gaia", date: "Lundi 26 oct. • 11h54" },
+      { cat: "visite", fichier: "PXL_20261026_120008454.MP.jpg", lieu: "Quais de Gaia", date: "Lundi 26 oct. • 12h00" },
+      { cat: "visite", fichier: "PXL_20261026_120520157.MP~2.jpg", lieu: "Caves de Gaia", date: "Lundi 26 oct. • 12h05" },
+      { cat: "famille", fichier: "IMG_2497.HEIC", lieu: "Vila Nova de Gaia", date: "Lundi 26 oct. • 12h44" },
+      { cat: "visite", fichier: "PXL_20261026_130947904~2.jpg", lieu: "Vila Nova de Gaia", date: "Lundi 26 oct. • 13h09" },
+      { cat: "visite", fichier: "PXL_20261026_133126741.jpg", lieu: "Vila Nova de Gaia", date: "Lundi 26 oct. • 13h31" },
+      { cat: "famille", fichier: "PXL_20261026_133243670.MP~2.jpg", lieu: "Cais de Gaia", date: "Lundi 26 oct. • 13h32" },
+      { cat: "famille", fichier: "PXL_20261026_134442038.MP~2.jpg", lieu: "Bord du Douro • Gaia", date: "Lundi 26 oct. • 13h44" },
+      { cat: "famille", fichier: "IMG_2498.HEIC", lieu: "Vila Nova de Gaia", date: "Lundi 26 oct. • 14h21" },
+      { cat: "famille", fichier: "PXL_20261026_142211300.PORTRAIT~2.jpg", lieu: "Vila Nova de Gaia", date: "Lundi 26 oct. • 14h22" },
+      { cat: "visite", fichier: "PXL_20261026_143548518.MP~3.jpg", lieu: "Vila Nova de Gaia", date: "Lundi 26 oct. • 14h35" },
+      { cat: "visite", fichier: "PXL_20261026_144626265.MP.jpg", lieu: "Vila Nova de Gaia", date: "Lundi 26 oct. • 14h46" },
+      { cat: "famille", fichier: "PXL_20261026_153712060.MP.jpg", lieu: "Vila Nova de Gaia", date: "Lundi 26 oct. • 15h37" },
+      { cat: "famille", fichier: "PXL_20261026_153846615.jpg", lieu: "Téléphérique de Gaia", date: "Lundi 26 oct. • 15h38" },
+      { cat: "visite", fichier: "PXL_20261026_154603868.jpg", lieu: "Jardim do Morro", date: "Lundi 26 oct. • 15h46" },
+      { cat: "visite", fichier: "PXL_20261026_155126925.jpg", lieu: "Serra do Pilar", date: "Lundi 26 oct. • 15h51" },
+      { cat: "famille", fichier: "IMG_2503.HEIC", lieu: "Serra do Pilar", date: "Lundi 26 oct. • 15h59" },
+      { cat: "visite", fichier: "PXL_20261026_160431378.jpg", lieu: "Serra do Pilar", date: "Lundi 26 oct. • 16h04" },
+      { cat: "famille", fichier: "PXL_20261026_161131451.MP.jpg", lieu: "Belvédère Serra do Pilar", date: "Lundi 26 oct. • 16h11" },
+      { cat: "visite", fichier: "PXL_20261026_162522997.jpg", lieu: "Pont Dom-Luís I (Haut)", date: "Lundi 26 oct. • 16h25" },
+      { cat: "famille", fichier: "PXL_20261026_163312432.jpg", lieu: "Pont Dom-Luís I (Haut)", date: "Lundi 26 oct. • 16h33" },
+      { cat: "visite", fichier: "PXL_20261026_163532095.jpg", lieu: "Pont Dom-Luís I (Haut)", date: "Lundi 26 oct. • 16h35" },
+      { cat: "making-of", fichier: "IMG_2530.HEIC", lieu: "Pont Dom-Luís I", date: "Lundi 26 oct. • 16h36", wide: true },
+      { cat: "visite", fichier: "PXL_20261026_163802640~2.jpg", lieu: "Batalha • Porto", date: "Lundi 26 oct. • 16h38" },
+      { cat: "famille", fichier: "PXL_20261026_164126125.jpg", lieu: "Batalha • Porto", date: "Lundi 26 oct. • 16h41" },
+      { cat: "making-of", fichier: "PXL_20261026_164415328.jpg", lieu: "Batalha • Porto", date: "Lundi 26 oct. • 16h44", featured: true },
+      { cat: "visite", fichier: "PXL_20261026_170029677~3.jpg", lieu: "Centre de Porto", date: "Lundi 26 oct. • 17h00" },
+      { cat: "visite", fichier: "PXL_20261026_171850901.jpg", lieu: "Centre de Porto", date: "Lundi 26 oct. • 17h18" },
+      { cat: "visite", fichier: "PXL_20261027_095148833.MP.jpg", lieu: "Mercado do Bolhão", date: "Mardi 27 oct. • 09h51" },
+      { cat: "visite", fichier: "PXL_20261027_100144349.MP.jpg", lieu: "Capela das Almas", date: "Mardi 27 oct. • 10h01", featured: true },
+      { cat: "visite", fichier: "PXL_20261027_100203022.PANO~2.jpg", lieu: "Capela das Almas", date: "Mardi 27 oct. • 10h02" },
+      { cat: "visite", fichier: "PXL_20261027_100320665~2.jpg", lieu: "Capela das Almas", date: "Mardi 27 oct. • 10h03" },
+      { cat: "visite", fichier: "PXL_20261027_100405440.jpg", lieu: "Rua de Santa Catarina", date: "Mardi 27 oct. • 10h04" },
+      { cat: "visite", fichier: "PXL_20261027_102143567~2.jpg", lieu: "Mercado do Bolhão", date: "Mardi 27 oct. • 10h21" },
+      { cat: "visite", fichier: "PXL_20261027_102426994.jpg", lieu: "Mercado do Bolhão", date: "Mardi 27 oct. • 10h24" },
+      { cat: "visite", fichier: "PXL_20261027_102656627.MP.jpg", lieu: "Mercado do Bolhão", date: "Mardi 27 oct. • 10h26" },
+      { cat: "visite", fichier: "PXL_20261027_102903969.MP.jpg", lieu: "Mercado do Bolhão", date: "Mardi 27 oct. • 10h29" },
+      { cat: "visite", fichier: "PXL_20261027_103226170~2.jpg", lieu: "Mercado do Bolhão", date: "Mardi 27 oct. • 10h32" },
+      { cat: "visite", fichier: "PXL_20261027_103407119~2.jpg", lieu: "Mercado do Bolhão", date: "Mardi 27 oct. • 10h34" },
+      { cat: "visite", fichier: "PXL_20261027_104808911.MP~2.jpg", lieu: "Rua de Santa Catarina", date: "Mardi 27 oct. • 10h48" },
+      { cat: "visite", fichier: "PXL_20261027_110805509.MP~2.jpg", lieu: "Avenida dos Aliados", date: "Mardi 27 oct. • 11h08" },
+      { cat: "visite", fichier: "PXL_20261027_111647735.TS-000.MP.jpg", lieu: "Praça da Liberdade", date: "Mardi 27 oct. • 11h16" },
+      { cat: "visite", fichier: "PXL_20261027_112125192.jpg", lieu: "Gare de São Bento", date: "Mardi 27 oct. • 11h21" },
+      { cat: "visite", fichier: "PXL_20261027_113337744~2.jpg", lieu: "Igreja de Santo Ildefonso", date: "Mardi 27 oct. • 11h33" },
+      { cat: "visite", fichier: "PXL_20261027_113930278~2.jpg", lieu: "Igreja de Santo Ildefonso", date: "Mardi 27 oct. • 11h39" },
+      { cat: "visite", fichier: "PXL_20261027_135722465~2.jpg", lieu: "Avenida Vimara Peres", date: "Mardi 27 oct. • 13h57" },
+      { cat: "visite", fichier: "PXL_20261027_141113281~2.jpg", lieu: "Escadas do Barredo", date: "Mardi 27 oct. • 14h11" },
+      { cat: "visite", fichier: "PXL_20261027_142818158~2.jpg", lieu: "Ribeira", date: "Mardi 27 oct. • 14h28" },
+      { cat: "visite", fichier: "PXL_20261027_152706842.jpg", lieu: "Quais de Gaia", date: "Mardi 27 oct. • 15h27" },
+      { cat: "visite", fichier: "PXL_20261027_155003822~3.jpg", lieu: "Palácio da Bolsa", date: "Mardi 27 oct. • 15h50" },
+      { cat: "famille", fichier: "PXL_20261027_163837694.MP.jpg", lieu: "Jardins du Palais de Cristal", date: "Mardi 27 oct. • 16h38" },
+      { cat: "making-of", fichier: "PXL_20261027_164005281.MP.jpg", lieu: "Jardins du Palais de Cristal", date: "Mardi 27 oct. • 16h40" },
+      { cat: "famille", fichier: "PXL_20261027_164147075.NIGHT~2.jpg", lieu: "Jardins du Palais de Cristal", date: "Mardi 27 oct. • 16h41" },
+      { cat: "famille", fichier: "PXL_20261027_170445662.MP.jpg", lieu: "Jardins du Palais de Cristal", date: "Mardi 27 oct. • 17h04" },
+      { cat: "making-of", fichier: "PXL_20261027_171409619.TS-000.jpg", lieu: "Jardins du Palais de Cristal", date: "Mardi 27 oct. • 17h14" },
+      { cat: "making-of", fichier: "PXL_20261027_171632945.jpg", lieu: "Jardins du Palais de Cristal", date: "Mardi 27 oct. • 17h16" },
+      { cat: "visite", fichier: "PXL_20261027_174051509.jpg", lieu: "Belvédère Palais de Cristal", date: "Mardi 27 oct. • 17h40", featured: true },
+      { cat: "visite", fichier: "PXL_20261028_094928424~2.jpg", lieu: "Porto • Matin", date: "Mercredi 28 oct. • 09h49" },
+      { cat: "visite", fichier: "PXL_20261028_095721215.MP~2.jpg", lieu: "Miragaia", date: "Mercredi 28 oct. • 09h57" },
+      { cat: "famille", fichier: "PXL_20261028_101944255~2.jpg", lieu: "Miragaia • Bord du Douro", date: "Mercredi 28 oct. • 10h19" },
+      { cat: "visite", fichier: "PXL_20261028_102024382.MP~2.jpg", lieu: "Miragaia • Bord du Douro", date: "Mercredi 28 oct. • 10h20" },
+      { cat: "famille", fichier: "PXL_20261028_102228712.jpg", lieu: "Miragaia • Bord du Douro", date: "Mercredi 28 oct. • 10h22" },
+      { cat: "making-of", fichier: "PXL_20261028_102340971.PORTRAIT.jpg", lieu: "Miragaia", date: "Mercredi 28 oct. • 10h23" },
+      { cat: "making-of", fichier: "PXL_20261028_102407357.PORTRAIT.jpg", lieu: "Miragaia", date: "Mercredi 28 oct. • 10h24" },
+      { cat: "visite", fichier: "PXL_20261028_102908054~3.jpg", lieu: "Route de Foz do Douro", date: "Mercredi 28 oct. • 10h29" },
+      { cat: "visite", fichier: "PXL_20261028_103508890.jpg", lieu: "Passeio Alegre", date: "Mercredi 28 oct. • 10h35" },
+      { cat: "visite", fichier: "PXL_20261028_105110902~2.jpg", lieu: "Foz do Douro • Océan", date: "Mercredi 28 oct. • 10h51" },
+      { cat: "visite", fichier: "PXL_20261028_105140076~2.jpg", lieu: "Foz do Douro • Océan", date: "Mercredi 28 oct. • 10h51" },
+      { cat: "famille", fichier: "IMG_2564.HEIC", lieu: "Foz do Douro", date: "Mercredi 28 oct. • 10h52" },
+      { cat: "visite", fichier: "PXL_20261028_110823980.jpg", lieu: "Foz do Douro", date: "Mercredi 28 oct. • 11h08" },
+      { cat: "making-of", fichier: "PXL_20261028_112715070~2.jpg", lieu: "Foz do Douro", date: "Mercredi 28 oct. • 11h27" },
+      { cat: "visite", fichier: "PXL_20261028_114828126.MP~2.jpg", lieu: "Foz do Douro", date: "Mercredi 28 oct. • 11h48" },
+      { cat: "visite", fichier: "PXL_20261028_120437774~3.jpg", lieu: "Foz do Douro", date: "Mercredi 28 oct. • 12h04" },
+      { cat: "making-of", fichier: "PXL_20261028_133453030.jpg", lieu: "Matosinhos • Nord", date: "Mercredi 28 oct. • 13h34" },
+      { cat: "visite", fichier: "PXL_20261028_152829235.jpg", lieu: "Porto", date: "Mercredi 28 oct. • 15h28" },
+      { cat: "visite", fichier: "PXL_20261028_161931883.jpg", lieu: "Porto", date: "Mercredi 28 oct. • 16h19" },
+      { cat: "famille", fichier: "IMG_2576.HEIC", lieu: "Porto • Départ", date: "Mercredi 28 oct. • 18h25" },
+      { cat: "famille", fichier: "622f78e3-ddb5-46b6-bb7e-540735490e22.jpg", lieu: "Souvenir Porto", date: "Octobre 2026" }
+    ];
+
+    /* --- GESTION DES URL CLOUDINARY & SECOURS EN CASCADE --- */
+    function getCandidateIds(item) {
+      const base = item.fichier.replace(/\.[^/.]+$/, "");
+      const standard = base.replace(/~/g, "_");
+      const sansSuffixe = standard.replace(/\.(MP|PORTRAIT|PANO|NIGHT|TS-\d+)$/i, "");
+      return [...new Set([standard, sansSuffixe])];
+    }
+
+    /* Chaque candidat sait s'il vient d'une image ou d'une vidéo Cloudinary,
+       pour adapter ensuite l'affichage plein écran et le lien HD. */
+    function getUrlCandidates(item, width) {
+      const w = width || 900;
+      const ids = getCandidateIds(item);
+      const candidates = [];
+      ids.forEach(id => {
+        candidates.push({ type: "image", id: id, url: `https://res.cloudinary.com/${CONFIG.cloudName}/image/upload/f_auto,q_auto,w_${w}/${id}` });
+      });
+      ids.forEach(id => {
+        candidates.push({ type: "video", id: id, url: `https://res.cloudinary.com/${CONFIG.cloudName}/video/upload/f_jpg,q_auto,w_${w}/${id}.jpg` });
+      });
+      return candidates;
+    }
+
+    function getDownloadUrl(item) {
+      /* Si l'élément n'existe que comme vidéo, on télécharge la vidéo ;
+         sinon la photo en haute définition, avec l'identifiant qui a répondu. */
+      if (item._source && item._source.type === "video") {
+        return `https://res.cloudinary.com/${CONFIG.cloudName}/video/upload/fl_attachment/${item._source.id}.mp4`;
+      }
+      const id = item._source ? item._source.id : getCandidateIds(item)[0];
+      return `https://res.cloudinary.com/${CONFIG.cloudName}/image/upload/fl_attachment,f_jpg,q_95/${id}`;
+    }
+
+    function attachImageWithFallback(imgEl, item, onAllFailed) {
+      const candidates = getUrlCandidates(item);
+      let attempt = 0;
+      imgEl.onload = function() { item._source = candidates[attempt]; };
+      imgEl.src = candidates[0].url;
+      imgEl.onerror = function() {
+        attempt++;
+        if (attempt < candidates.length) {
+          imgEl.src = candidates[attempt].url;
+        } else if (onAllFailed) {
+          onAllFailed();
+        }
+      };
+    }
+
+    /* --- VÉRIFICATION DES PHOTOS DISPONIBLES ---
+       Certaines photos déclarées peuvent ne pas (encore) être sur Cloudinary.
+       On les teste en miniature avant d'afficher l'album, pour ne jamais
+       montrer d'image cassée ni de compteur faux. Si une photo est ajoutée
+       plus tard sur Cloudinary, elle apparaîtra automatiquement. */
+    let availablePhotos = PHOTOS.slice();
+
+    function probeItem(item) {
+      return new Promise(resolve => {
+        const candidates = getUrlCandidates(item, 60);
+        let attempt = 0;
+        const img = new Image();
+        const timer = setTimeout(() => { item._tested = true; resolve(false); }, 8000);
+        img.onload = function() {
+          clearTimeout(timer);
+          item._tested = true;
+          item._source = candidates[attempt];
+          resolve(true);
+        };
+        img.onerror = function() {
+          attempt++;
+          if (attempt < candidates.length) {
+            img.src = candidates[attempt].url;
+          } else {
+            clearTimeout(timer);
+            item._tested = true;
+            resolve(false);
+          }
+        };
+        img.src = candidates[0].url;
+      });
+    }
+
+    async function probeAllPhotos() {
+      const results = new Array(PHOTOS.length).fill(false);
+      let next = 0;
+      async function worker() {
+        while (next < PHOTOS.length) {
+          const i = next++;
+          results[i] = await probeItem(PHOTOS[i]);
+        }
+      }
+      const workers = [];
+      for (let k = 0; k < 10; k++) workers.push(worker());
+      await Promise.race([
+        Promise.all(workers),
+        new Promise(resolve => setTimeout(resolve, 30000))
+      ]);
+      /* En cas de réseau très lent, on garde aussi les photos non encore
+         testées : la visionneuse sait afficher un message propre si besoin. */
+      availablePhotos = PHOTOS.filter((p, i) => results[i] || !p._tested);
+    }
+
+    /* --- CARROUSEL COUPS DE CŒUR --- */
+    let featuredPhotos = [];
+    let currentCarouselIdx = 0;
+
+    function initCarousel() {
+      featuredPhotos = availablePhotos.filter(p => p.featured);
+      const track = document.getElementById("carousel-track");
+      const dots = document.getElementById("carousel-dots");
+      track.innerHTML = "";
+      dots.innerHTML = "";
+
+      featuredPhotos.forEach((item, idx) => {
+        const slide = document.createElement("div");
+        slide.className = "carousel-slide";
+        slide.onclick = () => openLightboxFromList(featuredPhotos, idx);
+
+        const img = document.createElement("img");
+        img.alt = item.lieu;
+        img.loading = "lazy";
+        attachImageWithFallback(img, item, () => { slide.remove(); });
+
+        slide.appendChild(img);
+        slide.insertAdjacentHTML("beforeend", `
+          <div class="carousel-caption">
+            <div>
+              <div class="carousel-place">📍 ${item.lieu}</div>
+              <div class="carousel-date">${item.date}</div>
+            </div>
+          </div>
+        `);
+        track.appendChild(slide);
+
+        const dot = document.createElement("div");
+        dot.className = "carousel-dot" + (idx === 0 ? " active" : "");
+        dots.appendChild(dot);
+      });
+
+      track.addEventListener("scroll", () => {
+        const slideWidth = track.firstElementChild ? track.firstElementChild.offsetWidth + 12 : 1;
+        const active = Math.round(track.scrollLeft / slideWidth);
+        if (active !== currentCarouselIdx && active >= 0 && active < featuredPhotos.length) {
+          currentCarouselIdx = active;
+          updateCarouselDots();
+        }
+      }, { passive: true });
+    }
+
+    function updateCarouselDots() {
+      document.querySelectorAll(".carousel-dot").forEach((d, i) => {
+        d.classList.toggle("active", i === currentCarouselIdx);
+      });
+    }
+
+    function moveCarousel(dir) {
+      const track = document.getElementById("carousel-track");
+      if (!track.firstElementChild) return;
+      currentCarouselIdx = (currentCarouselIdx + dir + featuredPhotos.length) % featuredPhotos.length;
+      const slideWidth = track.firstElementChild.offsetWidth + 12;
+      track.scrollTo({ left: currentCarouselIdx * slideWidth, behavior: "smooth" });
+      updateCarouselDots();
+    }
+
+    /* --- GALERIE & FILTRES --- */
+    let currentFilteredList = [];
+    let currentCategory = "making-of";
+    let lightboxList = [];
+    let lightboxIndex = 0;
+
+    function updateFilterLabels() {
+      const counts = {
+        visite: availablePhotos.filter(p => p.cat === "visite").length,
+        famille: availablePhotos.filter(p => p.cat === "famille").length,
+        "making-of": availablePhotos.filter(p => p.cat === "making-of").length
+      };
+      document.getElementById("btn-making-of").textContent = `🤪 Making-of (${counts["making-of"]})`;
+      document.getElementById("btn-visite").textContent = `🏛️ Visite (${counts.visite})`;
+      document.getElementById("btn-famille").textContent = `👨‍👩‍👧‍👦 Famille (${counts.famille})`;
+    }
+
+    function filtrerGalerie(categorie, btnElement) {
+      currentCategory = categorie;
+      if (btnElement) {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btnElement.classList.add("active");
+      }
+
+      const grid = document.getElementById("gallery-grid");
+      grid.innerHTML = "";
+
+      currentFilteredList = availablePhotos.filter(p => p.cat === categorie);
+
+      document.getElementById("photo-counter").textContent =
+        `${currentFilteredList.length} photo${currentFilteredList.length > 1 ? 's' : ''}`;
+
+      currentFilteredList.forEach((item, index) => {
+        const div = document.createElement("div");
+        div.className = "gallery-item" + (item.wide || index === 0 ? " wide" : "");
+        div.onclick = () => openLightboxFromList(currentFilteredList, index);
+
+        const img = document.createElement("img");
+        img.alt = item.lieu || "Porto 2026";
+        img.loading = "lazy";
+
+        attachImageWithFallback(img, item, () => {
+          div.remove();
+        });
+
+        div.appendChild(img);
+        if (item.lieu) {
+          div.insertAdjacentHTML("beforeend", `<span class="photo-location-badge">📍 ${item.lieu}</span>`);
+        }
+        grid.appendChild(div);
+      });
+    }
+
+    /* --- LIGHTBOX AVEC NAVIGATION & TÉLÉCHARGEMENT HD --- */
+    function openLightboxFromList(list, index) {
+      lightboxList = list;
+      lightboxIndex = index;
+      renderLightbox();
+      document.getElementById("lightbox").classList.add("active");
+    }
+
+    function renderLightbox() {
+      const item = lightboxList[lightboxIndex];
+      if (!item) return;
+
+      const imgEl = document.getElementById("lightbox-img");
+      const videoEl = document.getElementById("lightbox-video");
+      const unavailableEl = document.getElementById("lightbox-unavailable");
+      const dlBtn = document.getElementById("lightbox-download");
+
+      videoEl.pause();
+      videoEl.removeAttribute("src");
+      videoEl.style.display = "none";
+      unavailableEl.style.display = "none";
+      imgEl.style.display = "block";
+      imgEl.alt = item.lieu ? `${item.lieu} — ${item.date}` : "Souvenir Porto";
+      dlBtn.style.display = "inline-flex";
+
+      if (item._source && item._source.type === "video") {
+        /* Élément qui n'existe que comme vidéo : lecteur avec image d'aperçu. */
+        imgEl.style.display = "none";
+        videoEl.poster = item._source.url;
+        videoEl.src = `https://res.cloudinary.com/${CONFIG.cloudName}/video/upload/f_auto,q_auto/${item._source.id}.mp4`;
+        videoEl.style.display = "block";
+        dlBtn.textContent = "📥 Télécharger la vidéo";
+      } else {
+        dlBtn.textContent = "📥 Télécharger la photo (HD)";
+        attachImageWithFallback(imgEl, item, () => {
+          imgEl.style.display = "none";
+          unavailableEl.style.display = "block";
+          dlBtn.style.display = "none";
+        });
+      }
+
+      const placeEl = document.getElementById("lightbox-place");
+      if (item.lieu) {
+        placeEl.textContent = "📍 " + item.lieu;
+        placeEl.style.display = "inline-block";
+      } else {
+        placeEl.style.display = "none";
+      }
+
+      document.getElementById("lightbox-caption").textContent = item.date || "";
+      document.getElementById("lightbox-counter").textContent =
+        `${lightboxIndex + 1} / ${lightboxList.length}`;
+
+      dlBtn.href = getDownloadUrl(item);
+      const ext = (item._source && item._source.type === "video") ? "mp4" : "jpg";
+      dlBtn.setAttribute("download", `Porto2026_${item.lieu.replace(/\s+/g, "_")}_${lightboxIndex + 1}.${ext}`);
+    }
+
+    function navLightbox(dir) {
+      lightboxIndex = (lightboxIndex + dir + lightboxList.length) % lightboxList.length;
+      renderLightbox();
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox-video").pause();
+      document.getElementById("lightbox").classList.remove("active");
+    }
+
+    /* Balayage tactile dans la visionneuse */
+    let touchStartX = null;
+    document.getElementById("lightbox").addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    document.getElementById("lightbox").addEventListener("touchend", (e) => {
+      if (touchStartX === null) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(dx) > 60) navLightbox(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    document.addEventListener("keydown", (e) => {
+      if (!document.getElementById("lightbox").classList.contains("active")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowRight") navLightbox(1);
+      if (e.key === "ArrowLeft") navLightbox(-1);
+    });
+
+    /* --- AMBIANCE SONORE DOUCE (WEB AUDIO API) --- */
+    let audioCtx = null;
+    let ambientTimer = null;
+    let isPlaying = false;
+
+    function syncMusicButtons() {
+      document.getElementById("music-btn").textContent = isPlaying ? "⏸ Pause" : "▶ Écouter";
+      document.getElementById("lightbox-music-btn").textContent = isPlaying ? "⏸ Pause musique" : "🎶 Musique";
+    }
+
+    function toggleAmbiance() {
+      const btn = document.getElementById("music-btn");
+      const disc = document.getElementById("music-disc");
+      const status = document.getElementById("music-status");
+
+      if (isPlaying) {
+        clearInterval(ambientTimer);
+        isPlaying = false;
+        btn.classList.remove("active");
+        disc.classList.remove("playing");
+        status.textContent = "En pause";
+        syncMusicButtons();
+        return;
+      }
+
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+
+      const chords = [
+        [293.66, 349.23, 440.00, 587.33],
+        [261.63, 329.63, 392.00, 523.25],
+        [233.08, 293.66, 349.23, 466.16],
+        [220.00, 277.18, 329.63, 440.00]
+      ];
+      let step = 0;
+
+      function playPluck(freq, delay) {
+        if (!audioCtx || !isPlaying) return;
+        const now = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.045, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 1.85);
+      }
+
+      isPlaying = true;
+      btn.classList.add("active");
+      disc.classList.add("playing");
+      status.textContent = "Lecture en cours…";
+      syncMusicButtons();
+
+      const playMeasure = () => {
+        const chord = chords[step % chords.length];
+        chord.forEach((note, i) => playPluck(note, i * 0.45));
+        step++;
+      };
+
+      playMeasure();
+      ambientTimer = setInterval(playMeasure, 2200);
+    }
+
+    /* --- BOUTON RETOUR EN HAUT --- */
+    window.addEventListener("scroll", () => {
+      document.getElementById("back-to-top").classList.toggle("visible", window.scrollY > 600);
+    }, { passive: true });
+
+    /* --- INITIALISATION ---
+       Affichage immédiat, puis vérification des photos en arrière-plan :
+       dès qu'elle se termine, on réaffiche sans les photos indisponibles
+       et avec les compteurs exacts. */
+    updateFilterLabels();
+    initCarousel();
+    filtrerGalerie("making-of", document.getElementById("btn-making-of"));
+    probeAllPhotos().then(() => {
+      const savedCarouselIdx = currentCarouselIdx;
+      updateFilterLabels();
+      initCarousel();
+      currentCarouselIdx = Math.min(savedCarouselIdx, Math.max(featuredPhotos.length - 1, 0));
+      updateCarouselDots();
+      filtrerGalerie(currentCategory, null);
+    });
+  </script>
+</body>
+</html>
